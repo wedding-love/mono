@@ -137,13 +137,13 @@
         }
 
         /* ============================================
-           LOGO (Fredoka + Manrope)
+           LOGO (две строки: mono / invitations)
            ============================================ */
         .logo-mono {
             font-family: var(--font-logo);
             font-weight: 600;
-            font-size: 20px;
-            letter-spacing: -0.02em;
+            font-size: 22px;
+            letter-spacing: -0.03em;
             line-height: 1;
             color: var(--text);
         }
@@ -151,12 +151,12 @@
         .logo-inv {
             font-family: var(--font-manrope);
             font-weight: 600;
-            font-size: 9.5px;
-            letter-spacing: 0.22em;
+            font-size: 8.5px;
+            letter-spacing: 0.32em;
             text-transform: uppercase;
             line-height: 1;
             color: var(--text);
-            padding-bottom: 1px;
+            padding-left: 1px;
         }
 
         /* ============================================
@@ -196,19 +196,23 @@
 
         .splash-logo {
             display: inline-flex;
-            align-items: baseline;
-            gap: 10px;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
             color: var(--text);
             animation: pulseLogo 1.4s ease-in-out infinite;
         }
 
         .splash-logo .logo-mono {
-            font-size: 40px;
+            font-size: 56px;
+            letter-spacing: -0.04em;
         }
 
         .splash-logo .logo-inv {
-            font-size: 13px;
-            letter-spacing: 0.3em;
+            font-size: 12px;
+            letter-spacing: 0.42em;
+            padding-left: 0;
+            padding-left: 2px; /* компенсация letter-spacing */
         }
 
         @keyframes pulseLogo {
@@ -363,7 +367,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 60px;
+            height: 68px;
             max-width: 1280px;
             margin: 0 auto;
             padding: 0 24px;
@@ -373,8 +377,10 @@
 
         .nav-logo {
             display: inline-flex;
-            align-items: baseline;
-            gap: 6px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+            line-height: 1;
             transition: opacity 0.3s;
         }
 
@@ -1690,23 +1696,27 @@
 
         .footer-logo {
             display: inline-flex;
-            align-items: baseline;
-            gap: 8px;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            line-height: 1;
             transition: opacity 0.2s;
         }
 
         .footer-logo:hover {
-            opacity: 0.8;
+            opacity: 0.85;
         }
 
         .footer-logo .logo-mono {
-            font-size: 24px;
+            font-size: 30px;
+            letter-spacing: -0.035em;
             color: #FBF9F6;
         }
 
         .footer-logo .logo-inv {
-            font-size: 11px;
-            letter-spacing: 0.24em;
+            font-size: 10px;
+            letter-spacing: 0.42em;
+            padding-left: 2px;
             color: #FBF9F6;
         }
 
@@ -2101,9 +2111,19 @@
            ============================================ */
         @media (max-width: 768px) {
             /* NAV */
+            .nav-content {
+                height: 64px;
+            }
+            .nav-logo .logo-mono {
+                font-size: 20px;
+            }
+            .nav-logo .logo-inv {
+                font-size: 7.5px;
+                letter-spacing: 0.3em;
+            }
             .nav-links {
                 position: fixed;
-                top: calc(60px + var(--safe-top));
+                top: calc(64px + var(--safe-top));
                 left: 0;
                 right: 0;
                 background: rgba(239, 234, 228, 0.98);
@@ -2120,7 +2140,7 @@
                 visibility: hidden;
                 transition: all 0.35s var(--ease-out);
                 box-shadow: var(--shadow-md);
-                max-height: calc(100vh - 60px - var(--safe-top));
+                max-height: calc(100vh - 64px - var(--safe-top));
                 overflow-y: auto;
                 -webkit-overflow-scrolling: touch;
             }
@@ -2587,6 +2607,13 @@
             footer {
                 padding-bottom: calc(100px + var(--safe-bottom));
             }
+            .footer-logo .logo-mono {
+                font-size: 26px;
+            }
+            .footer-logo .logo-inv {
+                font-size: 9px;
+                letter-spacing: 0.38em;
+            }
             .scroll-top-btn {
                 bottom: calc(84px + var(--safe-bottom));
                 width: 46px;
@@ -2921,7 +2948,7 @@
 <!-- NAV -->
 <nav id="mainNav">
     <div class="nav-content">
-        <a href="#" class="nav-logo">
+        <a href="#" class="nav-logo" aria-label="mono invitations">
             <span class="logo-mono">mono</span>
             <span class="logo-inv">invitations</span>
         </a>
@@ -3245,7 +3272,7 @@
 <footer>
     <div class="container">
         <div class="footer-content">
-            <a href="#" class="footer-logo">
+            <a href="#" class="footer-logo" aria-label="mono invitations">
                 <span class="logo-mono">mono</span>
                 <span class="logo-inv">invitations</span>
             </a>
