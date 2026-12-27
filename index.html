@@ -21,9 +21,14 @@
             --ink: #262827;
             --ink-2: #555957;
             --ink-3: #7E8380;
-            --pink: #D46B98;
-            --pink-hover: #C05684;
-            --pink-soft: rgba(212, 107, 152, 0.16);
+
+            /* Небесно-голубая палитра вместо розовой */
+            --sky: #58AEEB;
+            --sky-hover: #3C94D6;
+            --sky-deep: #2B77B8;
+            --sky-soft: rgba(88, 174, 235, 0.18);
+            --sky-light: #C9E6FB;
+
             --white: #FFFFFF;
             --gold: #A68A69;
             --line: rgba(38, 40, 39, 0.12);
@@ -31,6 +36,7 @@
             --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --font-display: 'Manrope', 'Inter', sans-serif;
             --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
             --safe-top: env(safe-area-inset-top, 0px);
             --safe-bottom: env(safe-area-inset-bottom, 0px);
             --radius-lg: 24px;
@@ -73,7 +79,7 @@
         }
 
         ::selection {
-            background: var(--pink);
+            background: var(--sky);
             color: #fff;
         }
 
@@ -86,6 +92,8 @@
             border: none;
             cursor: pointer;
             touch-action: manipulation;
+            position: relative;
+            overflow: hidden;
         }
 
         img { max-width: 100%; display: block; }
@@ -94,7 +102,7 @@
             width: 100%;
             max-width: 1240px;
             margin: 0 auto;
-            padding: 0 clamp(14px, 4vw, 28px);
+            padding: 0 clamp(12px, 4vw, 28px);
         }
 
         /* ===== Прогресс ===== */
@@ -103,9 +111,28 @@
             top: 0; left: 0;
             height: 3px;
             width: 0%;
-            background: var(--pink);
+            background: linear-gradient(90deg, var(--sky), var(--sky-deep));
             z-index: 1100;
             transition: width 0.08s linear;
+        }
+
+        /* ===== КУРСОРНОЕ СВЕЧЕНИЕ (desktop) ===== */
+        .cursor-glow {
+            position: fixed;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(88, 174, 235, 0.18) 0%, rgba(88, 174, 235, 0) 70%);
+            pointer-events: none;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s;
+            opacity: 0;
+            will-change: transform;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .cursor-glow { opacity: 1; }
         }
 
         /* ===== ШАПКА ===== */
@@ -195,15 +222,23 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
-            font-weight: 600;
-            transition: transform 0.2s var(--ease), background 0.2s;
+            transition: transform 0.25s var(--ease), background 0.2s;
             flex-shrink: 0;
+        }
+
+        .icon-circle svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .icon-circle:hover {
             transform: translateY(-2px) rotate(-4deg);
-            background: var(--pink);
+            background: var(--sky);
         }
 
         .mobile-btn {
@@ -230,9 +265,9 @@
         .mobile-btn.open span:nth-child(2) { opacity: 0; }
         .mobile-btn.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-        /* ===== HERO ===== */
+        /* ===== HERO (без «привет! я алина») ===== */
         .hero {
-            padding: clamp(28px, 6vw, 48px) 0 clamp(24px, 5vw, 40px);
+            padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 4vw, 36px);
             position: relative;
             overflow: hidden;
         }
@@ -242,24 +277,24 @@
             content: '';
             position: absolute;
             border-radius: 50%;
-            filter: blur(70px);
+            filter: blur(75px);
             pointer-events: none;
             z-index: 0;
         }
 
         .hero::before {
-            width: clamp(220px, 32vw, 420px);
-            height: clamp(220px, 32vw, 420px);
-            background: rgba(212, 107, 152, 0.22);
+            width: clamp(240px, 34vw, 440px);
+            height: clamp(240px, 34vw, 440px);
+            background: rgba(88, 174, 235, 0.26);
             top: -120px;
             right: -80px;
             animation: floatBlob 14s ease-in-out infinite;
         }
 
         .hero::after {
-            width: clamp(180px, 26vw, 320px);
-            height: clamp(180px, 26vw, 320px);
-            background: rgba(174, 202, 232, 0.35);
+            width: clamp(200px, 28vw, 340px);
+            height: clamp(200px, 28vw, 340px);
+            background: rgba(155, 210, 247, 0.38);
             bottom: -140px;
             left: -80px;
             animation: floatBlob 18s ease-in-out infinite reverse;
@@ -267,55 +302,37 @@
 
         @keyframes floatBlob {
             0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(24px, -18px) scale(1.08); }
+            50% { transform: translate(26px, -20px) scale(1.1); }
         }
 
         .hero .container {
             position: relative;
-            z-index: 1;
-        }
-
-        .hero-title {
-            font-family: var(--font-display);
-            font-weight: 800;
-            font-size: clamp(2.2rem, 7.5vw, 5.6rem);
-            line-height: 0.98;
-            letter-spacing: -0.045em;
-            color: var(--ink);
-            margin-bottom: clamp(14px, 2.4vw, 22px);
-            text-transform: lowercase;
-            animation: heroIn 0.9s var(--ease) both;
-            overflow-wrap: break-word;
-        }
-
-        .hero-title .pink {
-            color: var(--pink);
-        }
-
-        @keyframes heroIn {
-            from { opacity: 0; transform: translateY(28px); }
-            to { opacity: 1; transform: none; }
+            z-index: 2;
         }
 
         .hero-sub {
             font-family: var(--font-display);
-            font-size: clamp(1.15rem, 3vw, 2.15rem);
-            font-weight: 700;
-            line-height: 1.12;
-            letter-spacing: -0.03em;
+            font-size: clamp(1.7rem, 4.4vw, 3.3rem);
+            font-weight: 800;
+            line-height: 1.06;
+            letter-spacing: -0.035em;
             color: var(--ink);
-            max-width: 900px;
+            max-width: 920px;
             margin-bottom: clamp(12px, 1.8vw, 18px);
-            animation: heroIn 0.9s var(--ease) 0.12s both;
+            text-transform: lowercase;
+            overflow-wrap: break-word;
+        }
+
+        .hero-sub .accent {
+            color: var(--sky);
         }
 
         .hero-desc {
-            font-size: clamp(14px, 1.4vw, 15px);
+            font-size: clamp(14px, 1.5vw, 16px);
             color: var(--ink-2);
-            max-width: 520px;
+            max-width: 540px;
             line-height: 1.55;
-            margin-bottom: clamp(18px, 3vw, 26px);
-            animation: heroIn 0.9s var(--ease) 0.24s both;
+            margin-bottom: clamp(20px, 3vw, 28px);
         }
 
         .hero-cta-row {
@@ -323,37 +340,36 @@
             flex-wrap: wrap;
             gap: 12px;
             align-items: center;
-            animation: heroIn 0.9s var(--ease) 0.36s both;
         }
 
-        .btn-pink {
+        .btn-accent {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             min-height: 54px;
             padding: 0 clamp(20px, 3vw, 28px);
             border-radius: 14px;
-            background: var(--pink);
+            background: var(--sky);
             color: #fff;
             font-size: 15px;
             font-weight: 600;
-            transition: background 0.2s, transform 0.2s var(--ease), box-shadow 0.2s;
+            transition: background 0.2s, transform 0.25s var(--ease-spring), box-shadow 0.25s;
             white-space: nowrap;
         }
 
-        .btn-pink:hover {
-            background: var(--pink-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 14px 30px rgba(212, 107, 152, 0.35);
+        .btn-accent:hover {
+            background: var(--sky-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(88, 174, 235, 0.38);
         }
 
         /* ===== РЕКЛАМНЫЙ БАННЕР АКЦИИ ===== */
         .promo-banner {
-            margin: 10px 0 clamp(24px, 4vw, 28px);
+            margin: 6px 0 clamp(22px, 4vw, 32px);
             border-radius: var(--radius-lg);
             background: var(--ink);
             color: #fff;
-            padding: clamp(16px, 2.4vw, 20px) clamp(18px, 2.6vw, 26px);
+            padding: clamp(16px, 2.4vw, 22px) clamp(18px, 2.6vw, 28px);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -361,7 +377,6 @@
             flex-wrap: wrap;
             position: relative;
             overflow: hidden;
-            animation: heroIn 0.9s var(--ease) 0.48s both;
         }
 
         .promo-banner::after {
@@ -369,19 +384,19 @@
             position: absolute;
             right: -40px;
             top: -40px;
-            width: 180px;
-            height: 180px;
+            width: 200px;
+            height: 200px;
             border-radius: 50%;
-            background: var(--pink);
-            opacity: 0.35;
-            filter: blur(30px);
+            background: var(--sky);
+            opacity: 0.4;
+            filter: blur(32px);
             pointer-events: none;
             animation: pulseGlow 5s ease-in-out infinite;
         }
 
         @keyframes pulseGlow {
-            0%, 100% { transform: scale(1); opacity: 0.35; }
-            50% { transform: scale(1.2); opacity: 0.5; }
+            0%, 100% { transform: scale(1); opacity: 0.38; }
+            50% { transform: scale(1.22); opacity: 0.55; }
         }
 
         .promo-banner > div {
@@ -394,7 +409,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: var(--pink);
+            background: var(--sky);
             color: #fff;
             font-size: clamp(10.5px, 1.2vw, 12px);
             font-weight: 700;
@@ -413,7 +428,7 @@
         }
 
         .promo-title strong {
-            color: #F4A9C7;
+            color: var(--sky-light);
             white-space: nowrap;
         }
 
@@ -426,7 +441,7 @@
 
         .promo-new {
             font-family: var(--font-display);
-            font-size: clamp(1.5rem, 3vw, 2.3rem);
+            font-size: clamp(1.5rem, 3vw, 2.35rem);
             font-weight: 800;
             color: #fff;
             line-height: 1;
@@ -440,38 +455,12 @@
             white-space: nowrap;
         }
 
-        /* ===== СЕТКА ПИЛСОВ ===== */
-        .pills-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: clamp(32px, 5vw, 54px);
-            max-width: 560px;
-        }
-
-        .pill-card {
-            background: var(--bg-pill);
-            border-radius: var(--radius-md);
-            padding: clamp(14px, 2vw, 20px) 14px;
-            text-align: center;
-            font-size: clamp(13px, 1.4vw, 14px);
-            font-weight: 600;
-            color: var(--ink-2);
-            transition: all 0.25s var(--ease);
-            border: 1px solid transparent;
-        }
-
-        .pill-card:hover {
-            background: var(--bg-card);
-            color: var(--ink);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 24px rgba(38, 40, 39, 0.08);
-        }
-
         /* ===== СЕКЦИИ ===== */
         section {
-            padding: clamp(32px, 5vw, 44px) 0 clamp(48px, 7vw, 68px);
+            padding: clamp(28px, 5vw, 44px) 0 clamp(46px, 7vw, 68px);
             scroll-margin-top: 88px;
+            position: relative;
+            z-index: 2;
         }
 
         .section-label {
@@ -484,18 +473,18 @@
 
         .section-title {
             font-family: var(--font-display);
-            font-size: clamp(1.7rem, 5vw, 3.5rem);
+            font-size: clamp(1.65rem, 5vw, 3.5rem);
             font-weight: 800;
             letter-spacing: -0.04em;
             line-height: 1.04;
             color: var(--ink);
-            margin-bottom: clamp(20px, 3vw, 28px);
+            margin-bottom: clamp(18px, 3vw, 28px);
             text-transform: lowercase;
             overflow-wrap: break-word;
         }
 
-        .section-title .pink {
-            color: var(--pink);
+        .section-title .accent {
+            color: var(--sky);
         }
 
         .section-head {
@@ -503,7 +492,7 @@
             align-items: flex-end;
             justify-content: space-between;
             gap: 24px;
-            margin-bottom: clamp(20px, 3vw, 28px);
+            margin-bottom: clamp(18px, 3vw, 28px);
         }
 
         .section-note {
@@ -518,7 +507,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: clamp(20px, 3vw, 32px);
+            margin-bottom: clamp(18px, 3vw, 28px);
         }
 
         .filter-btn {
@@ -529,7 +518,7 @@
             color: var(--ink-2);
             font-size: 14px;
             font-weight: 600;
-            transition: all 0.22s var(--ease);
+            transition: all 0.25s var(--ease);
             white-space: nowrap;
         }
 
@@ -542,6 +531,7 @@
         .filter-btn.active {
             background: var(--ink);
             color: #fff;
+            box-shadow: 0 8px 20px rgba(38, 40, 39, 0.18);
         }
 
         /* ===== КАТАЛОГ ===== */
@@ -560,6 +550,7 @@
             transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
             will-change: transform;
             min-width: 0;
+            transform-style: preserve-3d;
         }
 
         .card:hover {
@@ -577,7 +568,7 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .phone-shadow {
@@ -655,25 +646,26 @@
             top: 8px;
             left: 8px;
             z-index: 3;
-            background: var(--pink);
+            background: var(--sky);
             color: #fff;
-            font-size: clamp(9.5px, 1.1vw, 10.5px);
+            font-size: clamp(9px, 1.1vw, 10.5px);
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
             padding: 4px 8px;
             border-radius: 999px;
             animation: badgePulse 2.6s ease-in-out infinite;
+            white-space: nowrap;
         }
 
         @keyframes badgePulse {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
+            50% { transform: scale(1.07); }
         }
 
         .card-title {
             font-family: var(--font-display);
-            font-size: clamp(16px, 2vw, 18px);
+            font-size: clamp(15px, 2vw, 18px);
             font-weight: 700;
             color: var(--ink);
             margin-bottom: 4px;
@@ -682,30 +674,30 @@
         }
 
         .card-desc {
-            font-size: clamp(12px, 1.4vw, 12.5px);
+            font-size: clamp(11.5px, 1.4vw, 12.5px);
             color: var(--ink-2);
-            line-height: 1.4;
-            margin-bottom: 12px;
+            line-height: 1.38;
+            margin-bottom: 10px;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
-            min-height: 35px;
+            min-height: 32px;
         }
 
         .card-price {
             display: flex;
             align-items: baseline;
-            gap: 8px;
-            font-size: clamp(13.5px, 1.6vw, 15px);
+            gap: 6px;
+            font-size: clamp(13px, 1.6vw, 15px);
             font-weight: 700;
             color: var(--ink);
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             flex-wrap: wrap;
         }
 
         .card-price .old {
-            font-size: 12.5px;
+            font-size: 11.5px;
             font-weight: 400;
             color: var(--ink-3);
             text-decoration: line-through;
@@ -720,9 +712,9 @@
         .btn-view,
         .btn-order {
             height: 38px;
-            padding: 0 10px;
+            padding: 0 8px;
             border-radius: 11px;
-            font-size: clamp(11.5px, 1.3vw, 12.5px);
+            font-size: clamp(11px, 1.3vw, 12.5px);
             font-weight: 600;
             transition: all 0.2s var(--ease);
             display: inline-flex;
@@ -745,45 +737,71 @@
         }
 
         .btn-order {
-            background: var(--pink);
+            background: var(--sky);
             color: #fff;
         }
 
         .btn-order:hover {
-            background: var(--pink-hover);
+            background: var(--sky-hover);
         }
 
-        /* ===== ПАГИНАЦИЯ ===== */
+        /* Ripple эффект на кнопках */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            transform: scale(0);
+            animation: rippleAnim 0.55s linear;
+            pointer-events: none;
+        }
+
+        @keyframes rippleAnim {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* ===== ПАГИНАЦИЯ (1 2 3 ... 3 4 5 ... 4 5 6) ===== */
         .pagination {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 8px;
-            margin-top: clamp(24px, 4vw, 36px);
+            gap: 6px;
+            margin-top: clamp(22px, 4vw, 36px);
             flex-wrap: wrap;
         }
 
         .page-btn {
             min-width: 40px;
             height: 40px;
-            padding: 0 12px;
+            padding: 0 10px;
             border-radius: 12px;
             font-size: 13px;
             font-weight: 600;
             color: var(--ink-2);
             background: var(--bg-pill);
-            transition: all 0.2s;
+            transition: all 0.22s var(--ease);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .page-btn:hover:not(:disabled) {
+        .page-btn:hover:not(:disabled):not(.dots) {
             background: var(--bg-card);
             color: var(--ink);
-            transform: translateY(-1px);
+            transform: translateY(-2px);
         }
 
         .page-btn.active {
             background: var(--ink);
             color: #fff;
+            box-shadow: 0 6px 16px rgba(38, 40, 39, 0.22);
+        }
+
+        .page-btn.dots {
+            background: transparent;
+            cursor: default;
+            color: var(--ink-3);
+            min-width: 24px;
+            padding: 0 2px;
         }
 
         .page-btn:disabled {
@@ -818,12 +836,13 @@
             justify-content: space-between;
             gap: 18px;
             min-height: 170px;
-            transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+            transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background 0.3s;
         }
 
         .principle-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 16px 32px rgba(38, 40, 39, 0.1);
+            background: var(--bg-card);
         }
 
         .principle-card h3 {
@@ -865,7 +884,7 @@
 
         .pricing-card.featured {
             background: var(--bg-pill);
-            border: 1.5px solid var(--pink);
+            border: 1.5px solid var(--sky);
         }
 
         .pricing-tag {
@@ -878,7 +897,7 @@
         }
 
         .pricing-card.featured .pricing-tag {
-            color: var(--pink);
+            color: var(--sky-deep);
         }
 
         .pricing-name {
@@ -935,7 +954,7 @@
 
         .pricing-list li::before {
             content: '✓';
-            color: var(--pink);
+            color: var(--sky-deep);
             font-weight: 700;
             flex-shrink: 0;
         }
@@ -963,12 +982,12 @@
         }
 
         .pricing-btn.accent {
-            background: var(--pink);
+            background: var(--sky);
             color: #fff;
         }
 
         .pricing-btn.accent:hover {
-            background: var(--pink-hover);
+            background: var(--sky-hover);
             transform: translateY(-2px);
         }
 
@@ -1009,7 +1028,7 @@
         .extra-price {
             font-size: 14px;
             font-weight: 700;
-            color: var(--pink);
+            color: var(--sky-deep);
             white-space: nowrap;
             flex-shrink: 0;
         }
@@ -1037,7 +1056,7 @@
         }
 
         .review-stars {
-            color: var(--pink);
+            color: var(--sky-deep);
             font-size: 14px;
             letter-spacing: 2px;
         }
@@ -1181,9 +1200,9 @@
         .field input:focus,
         .field select:focus,
         .field textarea:focus {
-            border-color: var(--pink);
+            border-color: var(--sky);
             background: #fff;
-            box-shadow: 0 0 0 3px var(--pink-soft);
+            box-shadow: 0 0 0 3px var(--sky-soft);
         }
 
         .field select {
@@ -1208,7 +1227,7 @@
         .consent-row input {
             width: 17px;
             height: 17px;
-            accent-color: var(--pink);
+            accent-color: var(--sky);
             flex-shrink: 0;
             margin-top: 2px;
         }
@@ -1239,7 +1258,7 @@
         .submit-btn {
             height: 50px;
             border-radius: 13px;
-            background: var(--pink);
+            background: var(--sky);
             color: #fff;
             font-size: 15px;
             font-weight: 600;
@@ -1247,7 +1266,7 @@
         }
 
         .submit-btn:hover:not(:disabled) {
-            background: var(--pink-hover);
+            background: var(--sky-hover);
             transform: translateY(-2px);
         }
 
@@ -1260,6 +1279,8 @@
         footer {
             padding: clamp(24px, 3vw, 32px) 0 calc(clamp(24px, 3vw, 32px) + var(--safe-bottom));
             border-top: 1px solid var(--line);
+            position: relative;
+            z-index: 2;
         }
 
         .footer-inner {
@@ -1284,7 +1305,7 @@
         }
 
         .footer-links a:hover {
-            color: var(--pink);
+            color: var(--sky-deep);
         }
 
         /* ===== МОДАЛКИ ===== */
@@ -1443,75 +1464,57 @@
             background: #B4473B;
         }
 
-        /* ===== SCROLL-АНИМАЦИИ ===== */
-        .reveal {
+        /* ===== JS SCROLL-АНИМАЦИИ ===== */
+        [data-anim] {
             opacity: 0;
-            transform: translateY(26px);
-            transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+            transform: translateY(30px);
+            filter: blur(6px);
+            transition:
+                opacity 0.75s var(--ease),
+                transform 0.75s var(--ease),
+                filter 0.75s var(--ease);
+            transition-delay: var(--anim-delay, 0ms);
+            will-change: opacity, transform, filter;
         }
 
-        .reveal.in {
+        [data-anim="scale"] {
+            transform: scale(0.95) translateY(20px);
+        }
+
+        [data-anim].animated {
             opacity: 1;
             transform: none;
-        }
-
-        .reveal-scale {
-            opacity: 0;
-            transform: scale(0.96);
-            transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-        }
-
-        .reveal-scale.in {
-            opacity: 1;
-            transform: none;
+            filter: blur(0);
         }
 
         /* ==========================================================================
            АДАПТИВ
            ========================================================================== */
 
-        /* Очень широкие экраны */
         @media (min-width: 1440px) {
-            .container {
-                max-width: 1320px;
-            }
-            .catalog-grid {
-                gap: 28px;
-            }
+            .container { max-width: 1320px; }
+            .catalog-grid { gap: 28px; }
         }
 
-        /* Планшеты горизонтально */
-        @media (max-width: 1200px) {
-            .pricing-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        /* Планшеты вертикально */
         @media (max-width: 1080px) {
             .catalog-grid {
                 grid-template-columns: repeat(3, 1fr);
-                gap: 20px;
+                gap: 18px;
             }
-
             .extras-grid,
             .reviews-grid {
                 grid-template-columns: 1fr;
             }
-
             .order-grid {
                 grid-template-columns: 1fr;
                 gap: 28px;
             }
-
             .pricing-grid {
                 grid-template-columns: 1fr 1fr;
             }
         }
 
-        /* Крупные телефоны / небольшие планшеты */
         @media (max-width: 900px) {
-            /* Мобильное меню */
             .nav-pill {
                 position: fixed;
                 top: calc(70px + var(--safe-top));
@@ -1549,12 +1552,6 @@
 
             .mobile-btn { display: inline-flex; }
 
-            .pills-grid {
-                max-width: 100%;
-                gap: 10px;
-                margin-bottom: 36px;
-            }
-
             .principles-grid,
             .pricing-grid {
                 grid-template-columns: 1fr;
@@ -1562,22 +1559,21 @@
             }
 
             .catalog-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 16px;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
             }
 
             .section-head {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 12px;
-                margin-bottom: 22px;
+                margin-bottom: 20px;
             }
 
             .section-note {
                 max-width: 100%;
             }
 
-            /* Модалка на весь экран */
             .modal {
                 padding: 0;
             }
@@ -1604,38 +1600,33 @@
                 border-radius: 0;
             }
 
-            /* Карточки принципов */
             .principle-card {
                 min-height: auto;
             }
         }
 
-        /* Телефоны (широкие) */
+        /* ===== ТЕЛЕФОНЫ: МИНИМУМ 3 ШАБЛОНА В РЯДУ ===== */
         @media (max-width: 600px) {
-            .hero-title br {
-                display: none;
-            }
-
             .hero-cta-row {
                 flex-direction: column;
                 align-items: stretch;
             }
 
-            .hero-cta-row .btn-pink,
+            .hero-cta-row .btn-accent,
             .hero-cta-row .pricing-btn {
                 width: 100%;
                 min-height: 50px;
             }
 
             .promo-banner {
-                padding: 16px 18px;
-                gap: 14px;
+                padding: 15px 16px;
+                gap: 12px;
                 flex-direction: column;
                 align-items: flex-start;
             }
 
             .promo-title {
-                font-size: 1.05rem;
+                font-size: 1rem;
             }
 
             .promo-title strong {
@@ -1645,15 +1636,15 @@
             .promo-prices {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 4px;
+                gap: 3px;
             }
 
             .promo-new {
-                font-size: 1.6rem;
+                font-size: 1.5rem;
             }
 
             .promo-old {
-                font-size: 13px;
+                font-size: 12.5px;
             }
 
             /* Фильтры — горизонтальная прокрутка */
@@ -1662,9 +1653,9 @@
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none;
-                margin-left: calc(-1 * clamp(14px, 4vw, 28px));
-                margin-right: calc(-1 * clamp(14px, 4vw, 28px));
-                padding: 0 clamp(14px, 4vw, 28px) 4px;
+                margin-left: calc(-1 * clamp(12px, 4vw, 28px));
+                margin-right: calc(-1 * clamp(12px, 4vw, 28px));
+                padding: 0 clamp(12px, 4vw, 28px) 4px;
                 gap: 8px;
             }
 
@@ -1674,61 +1665,112 @@
 
             .filter-btn {
                 flex-shrink: 0;
-                height: 44px;
-                padding: 0 20px;
+                height: 42px;
+                padding: 0 18px;
                 font-size: 13px;
             }
 
-            /* Каталог в 1 колонку */
+            /* Каталог: 3 карточки в ряд на телефоне */
             .catalog-grid {
-                grid-template-columns: 1fr;
-                gap: 18px;
-                max-width: 420px;
-                margin: 0 auto;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px;
             }
 
             .card {
-                padding: 14px 14px 16px;
+                padding: 6px 5px 8px;
+                border-radius: 14px;
             }
 
             .card-media {
-                aspect-ratio: 1.15 / 1;
+                border-radius: 10px;
+                margin-bottom: 6px;
+            }
+
+            .phone {
+                border-width: 2px;
+                border-radius: 8px;
+                box-shadow: 0 6px 12px rgba(38, 40, 39, 0.2);
+            }
+
+            .phone::before {
+                top: 2px;
+                height: 2px;
+                width: 28%;
+            }
+
+            .phone-shadow {
+                height: 6px;
+                bottom: 8%;
+            }
+
+            .card-badge {
+                top: 4px;
+                left: 4px;
+                font-size: 7px;
+                padding: 2px 5px;
+                letter-spacing: 0.02em;
+            }
+
+            .card-title {
+                font-size: 11.5px;
+                line-height: 1.15;
+                margin-bottom: 2px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .card-desc {
+                display: none;
+            }
+
+            .card-price {
+                font-size: 10.5px;
+                margin-bottom: 6px;
+                gap: 3px;
+                line-height: 1.2;
+            }
+
+            .card-price .old {
+                font-size: 9px;
+            }
+
+            .card-actions {
+                flex-direction: column;
+                gap: 4px;
             }
 
             .btn-view,
             .btn-order {
-                height: 42px;
-                font-size: 13px;
-                padding: 0 14px;
+                width: 100%;
+                height: 26px;
+                padding: 0 4px;
+                font-size: 9.5px;
+                border-radius: 7px;
             }
 
-            .card-title {
-                font-size: 19px;
+            /* Пагинация компактная */
+            .pagination {
+                gap: 4px;
+                margin-top: 22px;
             }
 
-            .card-desc {
-                font-size: 13px;
-                min-height: 36px;
+            .page-btn {
+                min-width: 32px;
+                height: 32px;
+                padding: 0 6px;
+                font-size: 12px;
+                border-radius: 9px;
             }
 
-            .card-price {
-                font-size: 16px;
-            }
-
-            /* Пилюли */
-            .pills-grid {
-                gap: 8px;
-                margin-bottom: 30px;
-            }
-
-            .pill-card {
-                padding: 14px 12px;
-                font-size: 13px;
+            .page-btn.dots {
+                min-width: 16px;
+                padding: 0;
             }
 
             /* Форма */
             .order-form {
-                padding: 18px 14px;
+                padding: 16px 14px;
                 gap: 10px;
             }
 
@@ -1744,7 +1786,6 @@
                 font-size: 15px;
             }
 
-            /* FAQ */
             .faq-item summary {
                 font-size: 14.5px;
                 padding: 15px 0;
@@ -1755,7 +1796,6 @@
                 padding-bottom: 15px;
             }
 
-            /* Карточки тарифов */
             .pricing-amount {
                 font-size: 30px;
             }
@@ -1764,19 +1804,16 @@
                 font-size: 20px;
             }
 
-            /* Extra item */
             .extra-item {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 6px;
             }
 
-            /* Отзывы */
             .review-text {
                 font-size: 14px;
             }
 
-            /* Подвал */
             .footer-inner {
                 flex-direction: column;
                 align-items: flex-start;
@@ -1788,7 +1825,6 @@
                 font-size: 13px;
             }
 
-            /* Модалка — кнопки друг под другом */
             .modal-footer {
                 flex-direction: column-reverse;
                 gap: 8px;
@@ -1801,6 +1837,7 @@
                 width: 100%;
                 height: 46px;
                 padding: 0 16px;
+                font-size: 14px;
             }
 
             .modal-close {
@@ -1808,7 +1845,6 @@
                 height: 42px;
             }
 
-            /* Тост на всю ширину */
             .toast {
                 left: 16px;
                 right: 16px;
@@ -1820,12 +1856,10 @@
                 transform: translateY(0);
             }
 
-            /* Секции чуть компактнее */
             section {
-                padding: 30px 0 44px;
+                padding: 26px 0 42px;
             }
 
-            /* Шапка */
             .header-actions {
                 gap: 6px;
             }
@@ -1835,35 +1869,19 @@
                 width: 40px;
                 height: 40px;
             }
-
-            .icon-circle {
-                font-size: 13px;
-            }
         }
 
-        /* Небольшие телефоны */
         @media (max-width: 420px) {
-            .hero-title {
-                font-size: clamp(1.85rem, 10vw, 2.6rem);
-                line-height: 1.02;
-            }
-
             .hero-sub {
-                font-size: 1.1rem;
+                font-size: clamp(1.45rem, 7.8vw, 2rem);
             }
 
             .section-title {
-                font-size: clamp(1.45rem, 7vw, 2rem);
+                font-size: clamp(1.4rem, 7vw, 1.95rem);
             }
 
-            .card-title {
-                font-size: 17px;
-            }
-
-            .btn-view,
-            .btn-order {
-                height: 40px;
-                font-size: 12.5px;
+            .pricing-card {
+                padding: 20px 16px;
             }
 
             .pricing-amount {
@@ -1874,18 +1892,6 @@
                 font-size: 18px;
             }
 
-            .faq-item summary {
-                font-size: 14px;
-            }
-
-            .promo-new {
-                font-size: 1.45rem;
-            }
-
-            .pricing-card {
-                padding: 20px 16px;
-            }
-
             .modal-title {
                 font-size: 15px;
             }
@@ -1894,14 +1900,8 @@
                 display: none;
             }
 
-            /* Прячем вторую иконку (стрелка) — экономим место */
             .header-actions .icon-circle:last-of-type {
                 display: none;
-            }
-
-            /* Чтобы логотип не распирал шапку */
-            .header-actions {
-                gap: 5px;
             }
 
             .icon-circle,
@@ -1909,24 +1909,39 @@
                 width: 38px;
                 height: 38px;
             }
+
+            /* Совсем компактная 3-колоночная сетка */
+            .catalog-grid {
+                gap: 6px;
+            }
+
+            .card {
+                padding: 5px 4px 7px;
+                border-radius: 12px;
+            }
+
+            .card-title {
+                font-size: 10.5px;
+            }
+
+            .card-price {
+                font-size: 9.5px;
+            }
+
+            .card-price .old {
+                display: none;
+            }
+
+            .btn-view,
+            .btn-order {
+                height: 24px;
+                font-size: 9px;
+            }
         }
 
-        /* Очень маленькие телефоны */
         @media (max-width: 340px) {
             .container {
-                padding: 0 12px;
-            }
-
-            .hero-title {
-                font-size: 1.7rem;
-            }
-
-            .hero-sub {
-                font-size: 1.05rem;
-            }
-
-            .section-title {
-                font-size: 1.35rem;
+                padding: 0 10px;
             }
 
             .logo {
@@ -1934,63 +1949,38 @@
             }
 
             .logo span {
-                font-size: 10.5px;
+                font-size: 10px;
             }
 
             .icon-circle,
             .mobile-btn {
                 width: 34px;
                 height: 34px;
-                font-size: 11px;
             }
 
             .mobile-btn span {
                 width: 15px;
             }
 
-            /* Прячем Instagram-иконку — совсем мало места */
             .header-actions .icon-circle:first-of-type {
                 display: none;
             }
 
-            .card-title {
-                font-size: 16px;
+            .catalog-grid {
+                gap: 5px;
             }
 
-            .card-desc {
-                font-size: 12px;
+            .card-title {
+                font-size: 10px;
             }
 
             .btn-view,
             .btn-order {
-                height: 38px;
-                font-size: 12px;
-            }
-
-            .promo-banner {
-                padding: 14px;
-            }
-
-            .promo-new {
-                font-size: 1.35rem;
-            }
-
-            .pricing-amount {
-                font-size: 24px;
-            }
-
-            .order-form {
-                padding: 16px 12px;
-            }
-
-            .filter-btn {
-                height: 42px;
-                padding: 0 16px;
-                font-size: 12.5px;
+                height: 22px;
+                font-size: 8.5px;
             }
         }
 
-        /* Уважаем настройку «уменьшить движение» */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -1999,10 +1989,10 @@
                 scroll-behavior: auto !important;
             }
 
-            .reveal,
-            .reveal-scale {
+            [data-anim] {
                 opacity: 1;
                 transform: none;
+                filter: none;
             }
         }
     </style>
@@ -2010,6 +2000,7 @@
 <body>
 
 <div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
 
 <!-- ШАПКА -->
 <header class="header" id="header">
@@ -2025,8 +2016,19 @@
         </ul>
 
         <div class="header-actions">
-            <a href="https://instagram.com/mono_invitations" target="_blank" rel="noopener" class="icon-circle" aria-label="Instagram">in</a>
-            <a href="#order" class="icon-circle" aria-label="Заказать">↗</a>
+            <a href="https://instagram.com/mono_invitations" target="_blank" rel="noopener" class="icon-circle" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect>
+                    <circle cx="12" cy="12" r="4.2"></circle>
+                    <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"></circle>
+                </svg>
+            </a>
+            <a href="#order" class="icon-circle" aria-label="Заказать">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17L17 7"></path>
+                    <path d="M8 7h9v9"></path>
+                </svg>
+            </a>
             <button class="mobile-btn" id="mobileBtn" aria-label="Меню">
                 <span></span>
                 <span></span>
@@ -2040,17 +2042,15 @@
     <!-- HERO -->
     <section class="hero">
         <div class="container">
-            <h1 class="hero-title">привет! я алина,<br>веб-дизайнер<span class="pink">.</span></h1>
+            <h1 class="hero-sub" data-anim>эстетичные цифровые приглашения на свадьбу и гендер-пати<span class="accent">.</span></h1>
 
-            <p class="hero-sub">эстетичные цифровые приглашения на свадьбу и гендер-пати<span class="pink">.</span></p>
-
-            <p class="hero-desc">
+            <p class="hero-desc" data-anim style="--anim-delay: 120ms;">
                 Создаю сайты-приглашения с анкетой гостя, картой и индивидуальным дизайном.
                 Гости получают одну красивую ссылку — без печати открыток и лишних хлопот.
             </p>
 
-            <div class="hero-cta-row">
-                <a href="#order" class="btn-pink">обсудить проект</a>
+            <div class="hero-cta-row" data-anim style="--anim-delay: 220ms;">
+                <a href="#order" class="btn-accent">обсудить проект</a>
                 <a href="#catalog" class="pricing-btn dark" style="padding:0 24px; height:54px; border-radius:14px;">смотреть шаблоны</a>
             </div>
         </div>
@@ -2058,7 +2058,7 @@
 
     <!-- РЕКЛАМНЫЙ БАННЕР АКЦИИ -->
     <div class="container">
-        <div class="promo-banner reveal">
+        <div class="promo-banner" data-anim="scale">
             <div>
                 <div class="promo-badge">Акция до 31.12.2026</div>
                 <div class="promo-title">Стоимость готовых приглашений — <strong>50 BYN / 1500 ₽</strong></div>
@@ -2070,21 +2070,16 @@
         </div>
     </div>
 
-    <!-- КАТАЛОГ -->
+    <!-- КАТАЛОГ (без пилюль «Свадьба / Гендер-пати» сверху) -->
     <section id="catalog">
         <div class="container">
-            <div class="pills-grid reveal">
-                <div class="pill-card">Свадьба</div>
-                <div class="pill-card">Гендер-пати</div>
+            <div class="section-label" data-anim>(01) каталог</div>
+            <div class="section-head">
+                <h2 class="section-title" data-anim>галерея шаблонов<span class="accent">.</span></h2>
+                <p class="section-note" data-anim style="--anim-delay: 100ms;">До 31.12.2026 любой готовый шаблон стоит 50 BYN / 1500 ₽. Цвета, имена, даты и фото настраиваются под вас.</p>
             </div>
 
-            <div class="section-label">(01) каталог</div>
-            <div class="section-head reveal">
-                <h2 class="section-title">галерея шаблонов<span class="pink">.</span></h2>
-                <p class="section-note">До 31.12.2026 любой готовый шаблон стоит 50 BYN / 1500 ₽. Цвета, имена, даты и фото настраиваются под вас.</p>
-            </div>
-
-            <div class="filters-grid reveal" id="filterBar">
+            <div class="filters-grid" id="filterBar" data-anim>
                 <button class="filter-btn active" data-filter="wedding">Свадьба</button>
                 <button class="filter-btn" data-filter="gender">Гендер-пати</button>
             </div>
@@ -2097,19 +2092,19 @@
     <!-- ПРИНЦИПЫ РАБОТЫ -->
     <section>
         <div class="container">
-            <div class="section-label">(02) принципы</div>
-            <h2 class="section-title reveal">принципы моей работы<span class="pink">.</span></h2>
+            <div class="section-label" data-anim>(02) принципы</div>
+            <h2 class="section-title" data-anim>принципы моей работы<span class="accent">.</span></h2>
 
-            <div class="principles-grid reveal">
-                <div class="principle-card">
+            <div class="principles-grid">
+                <div class="principle-card" data-anim="scale">
                     <h3>Работаю на результат и качество</h3>
                     <p>Приглашение должно вызывать эмоцию и быть удобным для гостей: понятная структура, быстрый переход и анкета.</p>
                 </div>
-                <div class="principle-card">
+                <div class="principle-card" data-anim="scale" style="--anim-delay: 100ms;">
                     <h3>Соединяю эстетику и функциональность</h3>
                     <p>Красивый дизайн, адаптив под все экраны и аккуратная типографика — всё работает в одном решении.</p>
                 </div>
-                <div class="principle-card">
+                <div class="principle-card" data-anim="scale" style="--anim-delay: 200ms;">
                     <h3>Исследую вашу историю и стиль</h3>
                     <p>Подбираю палитру, шрифты и настроение под вашу пару, площадку и формат праздника.</p>
                 </div>
@@ -2120,11 +2115,11 @@
     <!-- ТАРИФЫ -->
     <section id="pricing">
         <div class="container">
-            <div class="section-label">(03) тарифы</div>
-            <h2 class="section-title reveal">стоимость и условия<span class="pink">.</span></h2>
+            <div class="section-label" data-anim>(03) тарифы</div>
+            <h2 class="section-title" data-anim>стоимость и условия<span class="accent">.</span></h2>
 
-            <div class="pricing-grid reveal">
-                <div class="pricing-card">
+            <div class="pricing-grid">
+                <div class="pricing-card" data-anim="scale">
                     <span class="pricing-tag">Акция до 31.12.2026</span>
                     <h3 class="pricing-name">Готовый шаблон</h3>
                     <div class="pricing-amount">50 BYN <small>/ 1500 ₽</small><span class="old">90 BYN</span></div>
@@ -2140,7 +2135,7 @@
                     <a href="#catalog" class="pricing-btn dark">Выбрать в каталоге</a>
                 </div>
 
-                <div class="pricing-card featured">
+                <div class="pricing-card featured" data-anim="scale" style="--anim-delay: 120ms;">
                     <span class="pricing-tag">Премиум · индивидуально</span>
                     <h3 class="pricing-name">Индивидуальный дизайн</h3>
                     <div class="pricing-amount">от 150 BYN <small>/ 4000 ₽</small></div>
@@ -2157,22 +2152,22 @@
                 </div>
             </div>
 
-            <div class="extras-grid reveal">
-                <div class="extra-item">
+            <div class="extras-grid">
+                <div class="extra-item" data-anim>
                     <div>
                         <h4>На иностранном языке</h4>
                         <p>Перевод сайта на английский или другой язык</p>
                     </div>
                     <span class="extra-price">+30 BYN</span>
                 </div>
-                <div class="extra-item">
+                <div class="extra-item" data-anim style="--anim-delay: 100ms;">
                     <div>
                         <h4>Дополнительные правки</h4>
                         <p>Каждая правка сверх лимита (3 бесплатных)</p>
                     </div>
                     <span class="extra-price">+10 BYN</span>
                 </div>
-                <div class="extra-item">
+                <div class="extra-item" data-anim style="--anim-delay: 200ms;">
                     <div>
                         <h4>Срочная разработка</h4>
                         <p>Готовый сайт в течение нескольких часов</p>
@@ -2186,21 +2181,21 @@
     <!-- ОТЗЫВЫ -->
     <section id="reviews">
         <div class="container">
-            <div class="section-label">(04) отзывы</div>
-            <h2 class="section-title reveal">что говорят пары<span class="pink">.</span></h2>
+            <div class="section-label" data-anim>(04) отзывы</div>
+            <h2 class="section-title" data-anim>что говорят пары<span class="accent">.</span></h2>
 
-            <div class="reviews-grid reveal">
-                <div class="review-card">
+            <div class="reviews-grid">
+                <div class="review-card" data-anim="scale">
                     <div class="review-stars">★★★★★</div>
                     <p class="review-text">«Сайт получился именно таким, как мы мечтали. Гости были в восторге от анкеты и дизайна. Огромное спасибо Алине!»</p>
                     <div class="review-author">Анна и Дмитрий · Минск</div>
                 </div>
-                <div class="review-card">
+                <div class="review-card" data-anim="scale" style="--anim-delay: 100ms;">
                     <div class="review-stars">★★★★★</div>
                     <p class="review-text">«Заказали за 3 дня до свадьбы — Алина сделала за сутки. Очень быстро, качественно и с душой. Рекомендую всем!»</p>
                     <div class="review-author">Екатерина и Алексей · Москва</div>
                 </div>
-                <div class="review-card">
+                <div class="review-card" data-anim="scale" style="--anim-delay: 200ms;">
                     <div class="review-stars">★★★★★</div>
                     <p class="review-text">«Лучшее решение для приглашений. Не нужно печатать открытки — просто отправляешь ссылку. Удобно и стильно.»</p>
                     <div class="review-author">Мария и Павел · Санкт-Петербург</div>
@@ -2212,10 +2207,10 @@
     <!-- FAQ -->
     <section id="faq">
         <div class="container">
-            <div class="section-label">(05) полезное</div>
-            <h2 class="section-title reveal">частые вопросы<span class="pink">.</span></h2>
+            <div class="section-label" data-anim>(05) полезное</div>
+            <h2 class="section-title" data-anim>частые вопросы<span class="accent">.</span></h2>
 
-            <div class="faq-list reveal">
+            <div class="faq-list" data-anim>
                 <details class="faq-item">
                     <summary>
                         Можно ли изменить цвета шаблона?
@@ -2258,11 +2253,11 @@
     <!-- КОНТАКТЫ -->
     <section id="order">
         <div class="container">
-            <div class="section-label">(06) контакты</div>
-            <h2 class="section-title reveal">обсудим ваш проект<span class="pink">.</span></h2>
+            <div class="section-label" data-anim>(06) контакты</div>
+            <h2 class="section-title" data-anim>обсудим ваш проект<span class="accent">.</span></h2>
 
-            <div class="order-grid reveal">
-                <div class="order-left">
+            <div class="order-grid">
+                <div class="order-left" data-anim>
                     <p>Оставьте заявку в форме или напишите напрямую в Instagram. Я уточню детали, помогу выбрать шаблон и пришлю план работы. До 31.12.2026 действует цена 50 BYN / 1500 ₽.</p>
                     <div class="order-contact-list">
                         <span>Instagram: @mono_invitations</span>
@@ -2271,7 +2266,7 @@
                     </div>
                 </div>
 
-                <form id="monoForm" class="order-form">
+                <form id="monoForm" class="order-form" data-anim="scale" style="--anim-delay: 120ms;">
                     <input type="hidden" name="access_key" value="0f98fb8e-08af-449b-8cf0-60626d5e2a99">
 
                     <div class="field">
@@ -2446,7 +2441,24 @@
         { name: "Любовь в воздухе", desc: "Романтичный и воздушный дизайн для вашей свадьбы.", demoUrl: "https://wedding-love.github.io/love-in-the-air/", imageUrl: "lovein.jpg", category: "romantic", type: "wedding" }
     ];
 
-    /* ===== Прогресс скролла ===== */
+    /* ===== JS Плавное появление блоков ===== */
+    const animObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animated');
+                animObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    function observeAnims(root = document) {
+        root.querySelectorAll('[data-anim]:not(.animated)').forEach(el => {
+            animObserver.observe(el);
+        });
+    }
+    observeAnims();
+
+    /* ===== Прогресс скролла + шапка ===== */
     const scrollProgress = document.getElementById('scrollProgress');
     const headerEl = document.getElementById('header');
     window.addEventListener('scroll', () => {
@@ -2455,16 +2467,53 @@
         headerEl.classList.toggle('scrolled', window.scrollY > 12);
     }, { passive: true });
 
-    /* ===== Scroll reveal ===== */
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('in');
-                revealObserver.unobserve(entry.target);
-            }
+    /* ===== Курсорное свечение + Ripple ===== */
+    const cursorGlow = document.getElementById('cursorGlow');
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let gx = window.innerWidth / 2, gy = window.innerHeight / 2;
+        let cx = gx, cy = gy;
+        window.addEventListener('mousemove', (e) => {
+            gx = e.clientX;
+            gy = e.clientY;
+        }, { passive: true });
+
+        function animateGlow() {
+            cx += (gx - cx) * 0.12;
+            cy += (gy - cy) * 0.12;
+            cursorGlow.style.left = cx + 'px';
+            cursorGlow.style.top = cy + 'px';
+            requestAnimationFrame(animateGlow);
+        }
+        animateGlow();
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+        const btn = e.target.closest('button, .btn-accent, .pricing-btn, .icon-circle');
+        if (!btn || btn.classList.contains('dots')) return;
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+    });
+
+    /* ===== 3D наклон карточек на desktop ===== */
+    function attachCardTilt(card) {
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-6px)`;
         });
-    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
-    document.querySelectorAll('.reveal, .reveal-scale').forEach(el => revealObserver.observe(el));
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+        });
+    }
 
     /* ===== Мобильное меню ===== */
     const mobileBtn = document.getElementById('mobileBtn');
@@ -2485,7 +2534,7 @@
     /* ===== Каталог ===== */
     function getPerPage() {
         const w = window.innerWidth;
-        if (w <= 600) return 4;
+        if (w <= 600) return 6;
         if (w <= 1080) return 6;
         return 8;
     }
@@ -2586,8 +2635,9 @@
         items.forEach((item, idx) => {
             const safeName = item.name.replace(/"/g, '&quot;');
             const card = document.createElement('article');
-            card.className = 'card reveal';
-            card.style.transitionDelay = (idx % 4) * 60 + 'ms';
+            card.className = 'card';
+            card.setAttribute('data-anim', 'scale');
+            card.style.setProperty('--anim-delay', (idx % 3) * 70 + 'ms');
             card.innerHTML = `
                 <div class="card-media">
                     ${item.name === 'Сердце' ? '<span class="card-badge">Хит · Акция</span>' : ''}
@@ -2608,6 +2658,7 @@
                 </div>
             `;
             grid.appendChild(card);
+            attachCardTilt(card);
         });
 
         grid.querySelectorAll('.demo-trigger').forEach(btn => {
@@ -2627,9 +2678,48 @@
             });
         });
 
-        grid.querySelectorAll('.card.reveal').forEach(el => revealObserver.observe(el));
+        observeAnims(grid);
 
         renderPagination(totalPages);
+    }
+
+    /* ===== Пагинация по логике: 1 2 3 ... 3 4 5 ... 4 5 6 ===== */
+    function buildPagination(current, total) {
+        if (total <= 5) {
+            return Array.from({ length: total }, (_, i) => i + 1);
+        }
+
+        let core = [];
+        if (current <= 3) {
+            core = current === 3 ? [1, 2, 3, 4] : [1, 2, 3];
+        } else if (current >= total - 2) {
+            core = [total - 3, total - 2, total - 1, total];
+            if (core[0] === 1) core.shift();
+        } else {
+            core = [current - 1, current, current + 1];
+        }
+
+        const result = [];
+        const hasLeftGap = core[0] > 2;
+        const hasRightGap = core[core.length - 1] < total - 1;
+
+        if (hasLeftGap) {
+            result.push(1, '...');
+        } else if (core[0] > 1) {
+            result.push(1);
+        }
+
+        core.forEach(p => {
+            if (p >= 1 && p <= total && !result.includes(p)) result.push(p);
+        });
+
+        if (hasRightGap) {
+            result.push('...', total);
+        } else if (!result.includes(total)) {
+            result.push(total);
+        }
+
+        return result;
     }
 
     function renderPagination(totalPages) {
@@ -2649,18 +2739,25 @@
             paginationDiv.appendChild(prev);
         }
 
-        for (let i = 1; i <= totalPages; i++) {
+        const items = buildPagination(currentPage, totalPages);
+        items.forEach(item => {
             const btn = document.createElement('button');
-            btn.className = 'page-btn' + (i === currentPage ? ' active' : '');
-            btn.textContent = i;
-            btn.addEventListener('click', () => {
-                if (i === currentPage) return;
-                currentPage = i;
-                renderPage(i);
-                scrollToCatalog();
-            });
+            if (item === '...') {
+                btn.className = 'page-btn dots';
+                btn.textContent = '…';
+                btn.disabled = true;
+            } else {
+                btn.className = 'page-btn' + (item === currentPage ? ' active' : '');
+                btn.textContent = item;
+                btn.addEventListener('click', () => {
+                    if (item === currentPage) return;
+                    currentPage = item;
+                    renderPage(item);
+                    scrollToCatalog();
+                });
+            }
             paginationDiv.appendChild(btn);
-        }
+        });
 
         if (currentPage < totalPages) {
             const next = document.createElement('button');
