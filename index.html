@@ -1,1 +1,2102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>mono_invitations — Каталог цифровых приглашений</title>
+    <meta name="description" content="Эстетичные цифровые приглашения на свадьбу и гендер-пати. Готовые шаблоны — 90 BYN / 2500 ₽. Индивидуальный дизайн — от 150 BYN.">
+    <meta name="theme-color" content="#FFFFFF">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2348596B'/><text x='50' y='68' text-anchor='middle' font-size='54' fill='%23FBF9F6' font-family='sans-serif' font-weight='600'>m</text></svg>">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #FFFFFF;
+            --bg-soft: #F6F6F6;
+            --bg-card: #FFFFFF;
+            --ink: #48596B;
+            --ink-2: #667789;
+            --ink-3: #8C96A1;
+            --accent: #AECAE8;
+            --accent-hover: #9AB9DB;
+            --accent-deep: #6F8FAF;
+            --white: #FBF9F6;
+            --gold: #A68A69;
+
+            --line: #EAEAEA;
+            --line-strong: #48596B;
+
+            --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-logo: 'Fredoka', 'Inter', sans-serif;
+            --font-manrope: 'Manrope', 'Inter', sans-serif;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--ink);
+            font-weight: 400;
+            line-height: 1.45;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body.modal-open,
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--ink);
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        button {
+            font-family: inherit;
+            color: inherit;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        img { max-width: 100%; display: block; }
+
+        .container {
+            width: 100%;
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 0 36px;
+        }
+
+        /* ===== Прогресс ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2px;
+            width: 0%;
+            background: var(--ink);
+            z-index: 1100;
+            transition: width 0.08s linear;
+        }
+
+        /* ===== ШАПКА ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding-top: var(--safe-top);
+        }
+
+        .header-inner {
+            height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .logo {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+            line-height: 1;
+            padding: 4px 0;
+            transition: opacity 0.25s;
+        }
+
+        .logo:hover { opacity: 0.72; }
+
+        .logo-mono {
+            font-family: var(--font-logo);
+            font-weight: 600;
+            font-size: 28px;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            line-height: 1;
+        }
+
+        .logo-inv {
+            font-family: var(--font-manrope);
+            font-weight: 600;
+            font-size: 8.5px;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: var(--ink);
+            padding-left: 1px;
+            line-height: 1;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav a {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--ink-2);
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav a:hover { color: var(--ink); }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -4px;
+            width: 0; height: 1px;
+            background: var(--ink);
+            transition: width 0.25s var(--ease);
+        }
+
+        .nav a:hover::after { width: 100%; }
+
+        .mobile-btn {
+            display: none;
+            width: 40px;
+            height: 40px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .mobile-btn span {
+            width: 22px;
+            height: 1.5px;
+            background: var(--ink);
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .mobile-btn.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        .mobile-btn.open span:nth-child(2) { opacity: 0; }
+        .mobile-btn.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+        /* ===== СЕКЦИИ ===== */
+        section {
+            padding: 56px 0 84px;
+            scroll-margin-top: 96px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 36px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .section-note {
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.5;
+            color: var(--ink-3);
+            max-width: 340px;
+            text-align: right;
+            padding-top: 8px;
+        }
+
+        /* ===== ФИЛЬТРЫ ===== */
+        .filters-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 56px;
+        }
+
+        .filter-btn {
+            height: 56px;
+            min-width: 190px;
+            padding: 0 26px;
+            border: 1px solid var(--ink-2);
+            border-radius: 10px;
+            background: var(--bg);
+            color: var(--ink-2);
+            font-size: 15px;
+            font-weight: 400;
+            transition: all 0.25s var(--ease);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--ink);
+            color: var(--ink);
+            background: rgba(174, 202, 232, 0.16);
+        }
+
+        .filter-btn.active {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--white);
+        }
+
+        /* ===== КАТАЛОГ ===== */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 48px 28px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .card-media {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: var(--bg-soft);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+
+        .card:hover .card-media {
+            background: #F1F1F1;
+        }
+
+        .phone-shadow {
+            position: absolute;
+            bottom: 12%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 46%;
+            height: 16px;
+            background: radial-gradient(ellipse at center, rgba(72, 89, 107, 0.26) 0%, rgba(72, 89, 107, 0) 70%);
+            filter: blur(5px);
+            pointer-events: none;
+            transition: transform 0.45s var(--ease), opacity 0.45s;
+        }
+
+        .card:hover .phone-shadow {
+            transform: translateX(-50%) scale(1.08);
+            opacity: 0.9;
+        }
+
+        .phone-wrap {
+            position: relative;
+            z-index: 2;
+            height: 76%;
+            width: auto;
+            aspect-ratio: 9 / 18.5;
+            transform: rotate(-6deg);
+            transition: transform 0.6s var(--ease);
+        }
+
+        .card:hover .phone-wrap {
+            transform: rotate(0deg) translateY(-5px) scale(1.03);
+        }
+
+        .phone {
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            background: var(--white);
+            border: 4px solid var(--ink);
+            box-shadow:
+                0 18px 32px rgba(72, 89, 107, 0.24),
+                0 5px 12px rgba(72, 89, 107, 0.14);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 34%;
+            height: 5px;
+            border-radius: 99px;
+            background: var(--ink);
+            z-index: 2;
+        }
+
+        .phone img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .phone-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px;
+            background: linear-gradient(160deg, #FBF9F6 0%, #E9E3DB 100%);
+            font-family: var(--font-display);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--ink-2);
+            line-height: 1.3;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 400;
+            color: var(--ink);
+            margin-bottom: 10px;
+            letter-spacing: -0.01em;
+        }
+
+        .card-price {
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--ink-2);
+            margin-bottom: 18px;
+        }
+
+        .card-price span {
+            font-size: 13px;
+            color: var(--ink-3);
+            margin-left: 2px;
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn-view,
+        .btn-order {
+            height: 40px;
+            padding: 0 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 400;
+            transition: all 0.25s var(--ease);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
+        .btn-view {
+            border: 1px solid var(--ink);
+            color: var(--ink);
+            background: #fff;
+        }
+
+        .btn-view:hover {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .btn-order {
+            border: 1px solid var(--ink);
+            color: var(--ink);
+            background: #fff;
+        }
+
+        .btn-order:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--ink);
+        }
+
+        /* ===== ПАГИНАЦИЯ ===== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 56px;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            min-width: 40px;
+            height: 40px;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--ink-2);
+            transition: all 0.2s;
+            background: #fff;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            border-color: var(--ink);
+            color: var(--ink);
+        }
+
+        .page-btn.active {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 64px 20px;
+            color: var(--ink-3);
+            font-size: 15px;
+        }
+
+        /* ===== ТАРИФЫ ===== */
+        .pricing-section,
+        .reviews-section,
+        .faq-section,
+        .order-section {
+            border-top: 1px solid var(--line);
+            padding-top: 72px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .pricing-card {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 36px 32px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 40px rgba(72, 89, 107, 0.08);
+            border-color: #D8D8D8;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent-deep);
+            background: linear-gradient(180deg, rgba(174, 202, 232, 0.16) 0%, #FFFFFF 100%);
+        }
+
+        .pricing-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-3);
+            margin-bottom: 14px;
+        }
+
+        .pricing-card.featured .pricing-tag {
+            color: var(--ink-2);
+        }
+
+        .pricing-name {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: var(--ink);
+        }
+
+        .pricing-amount {
+            font-size: 40px;
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            line-height: 1;
+            color: var(--ink);
+        }
+
+        .pricing-amount small {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--ink-3);
+            margin-left: 6px;
+        }
+
+        .pricing-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 28px;
+            flex: 1;
+            font-size: 14.5px;
+            color: var(--ink-2);
+        }
+
+        .pricing-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pricing-list li::before {
+            content: '✓';
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .pricing-btn {
+            height: 48px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+        }
+
+        .pricing-btn.dark {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .pricing-btn.dark:hover {
+            background: #3A4A5A;
+        }
+
+        .pricing-btn.accent {
+            background: var(--accent);
+            color: var(--ink);
+        }
+
+        .pricing-btn.accent:hover {
+            background: var(--accent-hover);
+        }
+
+        .extras-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .extra-item {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 20px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #FAFAFA;
+        }
+
+        .extra-item h4 {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 3px;
+            color: var(--ink);
+        }
+
+        .extra-item p {
+            font-size: 12.5px;
+            color: var(--ink-3);
+            line-height: 1.4;
+        }
+
+        .extra-price {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink);
+            white-space: nowrap;
+        }
+
+        /* ===== ОТЗЫВЫ ===== */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .review-card {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background: #fff;
+            transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+        }
+
+        .review-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(72, 89, 107, 0.08);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            font-size: 15px;
+            line-height: 1.55;
+            color: var(--ink-2);
+            flex: 1;
+        }
+
+        .review-author {
+            font-size: 12.5px;
+            color: var(--ink-3);
+        }
+
+        /* ===== FAQ ===== */
+        .faq-list {
+            max-width: 820px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .faq-item:first-child {
+            border-top: 1px solid var(--line);
+        }
+
+        .faq-item summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            font-size: 17px;
+            font-weight: 400;
+            color: var(--ink);
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary:hover { opacity: 0.7; }
+
+        .faq-icon {
+            width: 20px;
+            height: 20px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .faq-icon::before,
+        .faq-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            background: var(--ink-2);
+            transform: translate(-50%, -50%);
+            transition: transform 0.3s;
+        }
+
+        .faq-icon::before { width: 12px; height: 1.5px; }
+        .faq-icon::after { width: 1.5px; height: 12px; }
+
+        .faq-item[open] .faq-icon::after {
+            transform: translate(-50%, -50%) rotate(90deg);
+            opacity: 0;
+        }
+
+        .faq-answer {
+            padding: 0 0 20px;
+            font-size: 14.5px;
+            color: var(--ink-2);
+            line-height: 1.6;
+            max-width: 680px;
+        }
+
+        /* ===== ФОРМА ===== */
+        .order-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: start;
+        }
+
+        .order-left p {
+            font-size: 15px;
+            color: var(--ink-2);
+            line-height: 1.6;
+            margin: 16px 0 24px;
+            max-width: 420px;
+        }
+
+        .order-contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--ink-3);
+        }
+
+        .order-form {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background: #fff;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 14px 16px;
+            font-family: var(--font-sans);
+            font-size: 15px;
+            color: var(--ink);
+            background: #FAFAFA;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .field textarea { resize: vertical; min-height: 84px; }
+
+        .field input::placeholder,
+        .field textarea::placeholder { color: var(--ink-3); }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--accent-deep);
+            background: #fff;
+        }
+
+        .field select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23667789' d='M6 8.5L1 3.5h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 42px;
+            cursor: pointer;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            background: #FAFAFA;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .toggle-row input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--ink);
+        }
+
+        .toggle-row span {
+            font-size: 14px;
+            color: var(--ink-2);
+        }
+
+        .toggle-row strong { color: var(--ink); font-weight: 500; }
+
+        .consent-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--ink-3);
+            cursor: pointer;
+        }
+
+        .consent-row input {
+            margin-top: 2px;
+            accent-color: var(--ink);
+        }
+
+        .consent-row a {
+            color: var(--ink);
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            height: 48px;
+            border-radius: 10px;
+            background: var(--ink);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 500;
+            transition: background 0.2s, opacity 0.2s;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background: #3A4A5A;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        /* ===== ПОДВАЛ ===== */
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 44px 0 calc(44px + var(--safe-bottom));
+            margin-top: 72px;
+            background: #fff;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 13.5px;
+            color: var(--ink-3);
+        }
+
+        .footer-inner .logo-mono { font-size: 22px; }
+        .footer-inner .logo-inv { font-size: 7.5px; }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--ink-3);
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--ink);
+        }
+
+        /* ===== МОДАЛКИ ===== */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(40, 52, 66, 0.62);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .modal-content {
+            position: relative;
+            background: #fff;
+            width: 100%;
+            max-width: 1080px;
+            height: 86vh;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+            animation: modalIn 0.35s var(--ease);
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.97) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 22px;
+            border-bottom: 1px solid var(--line);
+            gap: 12px;
+        }
+
+        .modal-title {
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .modal-title span {
+            font-weight: 400;
+            color: var(--ink-3);
+            font-size: 14px;
+            margin-left: 8px;
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--ink-2);
+            transition: background 0.2s, color 0.2s;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .modal-frame-wrap {
+            flex: 1;
+            background: #F5F5F5;
+        }
+
+        .modal-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 14px 22px;
+            border-top: 1px solid var(--line);
+        }
+
+        .modal-footer .btn-view,
+        .modal-footer .btn-order {
+            height: 42px;
+            padding: 0 22px;
+        }
+
+        .privacy-modal .modal-content {
+            max-width: 620px;
+            height: auto;
+            max-height: 82vh;
+        }
+
+        .privacy-body {
+            padding: 24px;
+            overflow-y: auto;
+            font-size: 14px;
+            color: var(--ink-2);
+            line-height: 1.65;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .privacy-body strong {
+            color: var(--ink);
+        }
+
+        /* ===== ТОСТ ===== */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--ink);
+            color: #fff;
+            font-size: 13.5px;
+            padding: 13px 22px;
+            border-radius: 99px;
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.35s var(--ease);
+            max-width: calc(100% - 32px);
+            text-align: center;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background: #B4473B;
+            color: #fff;
+        }
+
+        /* ===== SCROLL-АНИМАЦИИ ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 1080px) {
+            .catalog-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 40px 20px;
+            }
+            .extras-grid {
+                grid-template-columns: 1fr;
+            }
+            .order-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .container {
+                padding: 0 20px;
+            }
+            .header-inner {
+                height: 68px;
+            }
+            .logo-mono { font-size: 24px; }
+            .logo-inv { font-size: 7.5px; letter-spacing: 0.28em; }
+
+            .nav {
+                position: fixed;
+                top: calc(68px + var(--safe-top));
+                left: 0;
+                right: 0;
+                background: #fff;
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 14px 20px 22px;
+                gap: 14px;
+                transform: translateY(-120%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s var(--ease);
+                box-shadow: 0 12px 32px rgba(72, 89, 107, 0.1);
+                z-index: 999;
+            }
+
+            .nav.open {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .mobile-btn {
+                display: inline-flex;
+            }
+
+            section {
+                padding: 36px 0 60px;
+            }
+
+            .section-head {
+                flex-direction: column;
+                gap: 12px;
+                margin-bottom: 28px;
+            }
+
+            .section-note {
+                text-align: left;
+                padding-top: 0;
+                max-width: 520px;
+            }
+
+            .filters-grid {
+                margin-bottom: 36px;
+                gap: 10px;
+            }
+
+            .filter-btn {
+                flex: 1 1 0;
+                min-width: 140px;
+                height: 50px;
+                padding: 0 16px;
+                font-size: 14px;
+            }
+
+            .catalog-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 36px 16px;
+            }
+
+            .card-media {
+                margin-bottom: 14px;
+            }
+
+            .card-title { font-size: 15px; }
+            .card-price { font-size: 13.5px; margin-bottom: 14px; }
+            .card-price span { font-size: 12px; }
+
+            .btn-view,
+            .btn-order {
+                height: 38px;
+                padding: 0 12px;
+                font-size: 12px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                padding: 0;
+            }
+
+            .modal-content {
+                height: 100dvh;
+                border-radius: 0;
+                max-width: 100%;
+            }
+
+            .modal-header {
+                padding-top: calc(14px + var(--safe-top));
+            }
+
+            .modal-footer {
+                padding-bottom: calc(14px + var(--safe-bottom));
+                flex-wrap: wrap;
+            }
+
+            .modal-footer .btn-view,
+            .modal-footer .btn-order {
+                flex: 1;
+                min-width: 120px;
+            }
+
+            .privacy-modal .modal-content {
+                height: 100dvh;
+                max-width: 100%;
+                max-height: 100dvh;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .catalog-grid {
+                gap: 32px 14px;
+            }
+
+            .card-actions {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .btn-view,
+            .btn-order {
+                width: 100%;
+                height: 36px;
+                font-size: 11.5px;
+            }
+
+            .card-title { font-size: 14px; }
+            .card-price { font-size: 12.5px; margin-bottom: 10px; }
+
+            .pricing-card {
+                padding: 24px 20px;
+            }
+
+            .order-form {
+                padding: 22px 18px;
+            }
+
+            .filter-btn {
+                min-width: 130px;
+                height: 46px;
+                font-size: 13px;
+            }
+
+            .extra-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+        }
+
+        @media (max-width: 340px) {
+            .catalog-grid {
+                grid-template-columns: 1fr;
+                max-width: 280px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ШАПКА -->
+<header class="header">
+    <div class="container header-inner">
+        <a href="#" class="logo" aria-label="mono_invitations">
+            <span class="logo-mono">mono</span>
+            <span class="logo-inv">invitations</span>
+        </a>
+
+        <ul class="nav" id="navLinks">
+            <li><a href="#catalog">Каталог</a></li>
+            <li><a href="#pricing">Тарифы</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#faq">Полезное</a></li>
+            <li><a href="#order">Контакты</a></li>
+        </ul>
+
+        <button class="mobile-btn" id="mobileBtn" aria-label="Меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <!-- КАТАЛОГ -->
+    <section id="catalog">
+        <div class="container">
+            <div class="section-head reveal">
+                <h1 class="section-title">Каталог</h1>
+                <p class="section-note">
+                    Готовые шаблоны для свадьбы и гендер-пати. Цвета, имена, даты и фотографии делают шаблон вашим —
+                    гости получают одну ссылку.
+                </p>
+            </div>
+
+            <div class="filters-grid reveal" id="filterBar">
+                <button class="filter-btn active" data-filter="wedding">Свадьба</button>
+                <button class="filter-btn" data-filter="gender">Гендер-пати</button>
+            </div>
+
+            <div class="catalog-grid" id="catalogGrid"></div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </section>
+
+    <!-- ТАРИФЫ -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 class="section-title">Тарифы</h2>
+                <p class="section-note">
+                    Прозрачные условия без скрытых платежей.<br>
+                    В стоимость включены анкета гостя, карта и сбор ответов.
+                </p>
+            </div>
+
+            <div class="pricing-grid reveal">
+                <div class="pricing-card">
+                    <span class="pricing-tag">Популярный выбор</span>
+                    <h3 class="pricing-name">Готовый шаблон</h3>
+                    <div class="pricing-amount">90 BYN <small>/ 2500 ₽</small></div>
+                    <ul class="pricing-list">
+                        <li>Выбранный шаблон из каталога</li>
+                        <li>Срок разработки 1–3 дня</li>
+                        <li>Анкета гостя и сбор ответов</li>
+                        <li>Блок контактов и карты</li>
+                        <li>Ваши фото, имена и даты</li>
+                        <li>Ссылка без ограничений по времени</li>
+                        <li>До 3 бесплатных правок</li>
+                    </ul>
+                    <a href="#catalog" class="pricing-btn dark">Выбрать в каталоге</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <span class="pricing-tag">Премиум · индивидуально</span>
+                    <h3 class="pricing-name">Индивидуальный дизайн</h3>
+                    <div class="pricing-amount">от 150 BYN <small>/ 4000 ₽</small></div>
+                    <ul class="pricing-list">
+                        <li>Уникальный дизайн с нуля</li>
+                        <li>Срок разработки 3–7 дней</li>
+                        <li>Анкета гостя и сбор ответов</li>
+                        <li>Блок контактов и карты</li>
+                        <li>Ваши фото, имена и даты</li>
+                        <li>Ссылка без ограничений по времени</li>
+                        <li>До 3 бесплатных правок</li>
+                    </ul>
+                    <a href="#order" class="pricing-btn accent">Обсудить проект</a>
+                </div>
+            </div>
+
+            <div class="extras-grid reveal">
+                <div class="extra-item">
+                    <div>
+                        <h4>На иностранном языке</h4>
+                        <p>Перевод сайта на английский или другой язык</p>
+                    </div>
+                    <span class="extra-price">+30 BYN</span>
+                </div>
+                <div class="extra-item">
+                    <div>
+                        <h4>Дополнительные правки</h4>
+                        <p>Каждая правка сверх лимита (3 бесплатных)</p>
+                    </div>
+                    <span class="extra-price">+10 BYN</span>
+                </div>
+                <div class="extra-item">
+                    <div>
+                        <h4>Срочная разработка</h4>
+                        <p>Готовый сайт в течение нескольких часов</p>
+                    </div>
+                    <span class="extra-price">+45 BYN</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section id="reviews" class="reviews-section">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 class="section-title">Отзывы</h2>
+                <p class="section-note">Настоящие истории пар, для которых я создавала приглашения</p>
+            </div>
+
+            <div class="reviews-grid reveal">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Сайт получился именно таким, как мы мечтали. Гости были в восторге от анкеты и дизайна. Огромное спасибо Алине!»</p>
+                    <div class="review-author">Анна и Дмитрий · Минск</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Заказали за 3 дня до свадьбы — Алина сделала за сутки. Очень быстро, качественно и с душой. Рекомендую всем!»</p>
+                    <div class="review-author">Екатерина и Алексей · Москва</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Лучшее решение для приглашений. Не нужно печатать открытки — просто отправляешь ссылку. Удобно и стильно.»</p>
+                    <div class="review-author">Мария и Павел · Санкт-Петербург</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОЛЕЗНОЕ -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 class="section-title">Полезное</h2>
+                <p class="section-note">Коротко о том, что важно знать перед заказом</p>
+            </div>
+
+            <div class="faq-list reveal">
+                <details class="faq-item" open>
+                    <summary>
+                        Можно ли изменить цвета шаблона?
+                        <span class="faq-icon"></span>
+                    </summary>
+                    <div class="faq-answer">Да, я адаптирую любую цветовую гамму под стилистику вашего праздника. Вы можете прислать референсы или палитру — я всё настрою.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>
+                        Как гости получат ссылку на приглашение?
+                        <span class="faq-icon"></span>
+                    </summary>
+                    <div class="faq-answer">Вы получаете короткую ссылку, которую можно отправить в любой мессенджер (WhatsApp, Telegram, Viber), по SMS или электронной почте.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>
+                        Есть ли ограничения по количеству гостей?
+                        <span class="faq-icon"></span>
+                    </summary>
+                    <div class="faq-answer">Никаких ограничений. Анкета работает с любым количеством ответов, все данные приходят вам на почту в удобном формате.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>
+                        Что нужно для начала работы?
+                        <span class="faq-icon"></span>
+                    </summary>
+                    <div class="faq-answer">Выберите шаблон, оставьте заявку, и я запрошу всё необходимое: имена, дату, фото, пожелания по тексту и цветам. Остальное я беру на себя.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>
+                        Можно ли заказать срочно?
+                        <span class="faq-icon"></span>
+                    </summary>
+                    <div class="faq-answer">Да, я могу выполнить заказ за несколько часов. Услуга «Срочная разработка» доступна в блоке дополнительных услуг.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="order" class="order-section">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 class="section-title">Контакты</h2>
+                <p class="section-note">Я свяжусь с вами в течение 24 часов</p>
+            </div>
+
+            <div class="order-grid reveal">
+                <div class="order-left">
+                    <p>Оставьте заявку в форме или напишите напрямую в Instagram. Я уточню детали, помогу выбрать шаблон и пришлю план работы.</p>
+                    <div class="order-contact-list">
+                        <span>Instagram: @mono_invitations</span>
+                        <span>Формат работы: 100% онлайн</span>
+                        <span>Оплата: BYN / RUB</span>
+                    </div>
+                </div>
+
+                <form id="monoForm" class="order-form">
+                    <input type="hidden" name="access_key" value="0f98fb8e-08af-449b-8cf0-60626d5e2a99">
+
+                    <div class="field">
+                        <input type="text" name="name" placeholder="Ваше имя" required autocomplete="name">
+                    </div>
+                    <div class="field">
+                        <input type="text" name="contact" placeholder="Telegram / Instagram / WhatsApp" required autocomplete="off">
+                    </div>
+
+                    <label class="toggle-row">
+                        <input type="checkbox" id="customDesignCheck">
+                        <span>Мне нужен <strong>индивидуальный дизайн</strong> (от 150 BYN / 4000 ₽)</span>
+                    </label>
+
+                    <div class="field" id="templateSelectWrapper">
+                        <select name="template" id="templateSelect" required>
+                            <option value="">Выберите шаблон</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <textarea name="message" rows="3" placeholder="Ваши вопросы и пожелания (необязательно)"></textarea>
+                    </div>
+
+                    <label class="consent-row">
+                        <input type="checkbox" id="consentCheck" required>
+                        <span>Даю согласие на обработку персональных данных в соответствии с <a href="#" onclick="event.preventDefault(); openPrivacyModal();">политикой конфиденциальности</a></span>
+                    </label>
+
+                    <button type="submit" class="submit-btn" id="submitBtn" disabled>Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ПОДВАЛ -->
+<footer>
+    <div class="container footer-inner">
+        <a href="#" class="logo" aria-label="mono_invitations">
+            <span class="logo-mono">mono</span>
+            <span class="logo-inv">invitations</span>
+        </a>
+        <ul class="footer-links">
+            <li><a href="#catalog">Каталог</a></li>
+            <li><a href="#pricing">Тарифы</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="https://instagram.com/mono_invitations" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+        <span>© 2026 mono_invitations · Алина</span>
+    </div>
+</footer>
+
+<!-- МОДАЛКА ПРОСМОТРА -->
+<div class="modal" id="demoModal">
+    <div class="modal-backdrop" onclick="closeDemoModal()"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <span class="modal-title" id="modalTitle">Взлёт <span>· 90 BYN</span></span>
+            <button class="modal-close" onclick="closeDemoModal()" aria-label="Закрыть">×</button>
+        </div>
+        <div class="modal-frame-wrap">
+            <iframe class="modal-frame" id="modalFrame" src="" title="Предпросмотр шаблона" loading="lazy"></iframe>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-view" onclick="closeDemoModal()">Назад</button>
+            <button class="btn-order" id="modalOrderBtn">Заказать этот шаблон</button>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛКА ПРИВАТНОСТИ -->
+<div class="modal privacy-modal" id="privacyModal">
+    <div class="modal-backdrop" onclick="closePrivacyModal()"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <span class="modal-title">Политика обработки персональных данных</span>
+            <button class="modal-close" onclick="closePrivacyModal()" aria-label="Закрыть">×</button>
+        </div>
+        <div class="privacy-body">
+            <p>Настоящая Политика обработки персональных данных разработана в соответствии с требованиями Закона Республики Беларусь от 07.05.2021 №99-З «О защите персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению безопасности персональных данных, предпринимаемые Алиной (студия mono_invitations).</p>
+            <p><strong>1. Общие положения.</strong> Я обрабатываю ваши персональные данные на законной и справедливой основе. Обработка ограничивается достижением конкретных, заранее определенных и законных целей.</p>
+            <p><strong>2. Какие данные я собираю.</strong> Я собираю только те данные, которые вы добровольно предоставляете через форму обратной связи: имя, контактную информацию и любые другие сведения, которые вы укажете в поле «Ваши вопросы и пожелания».</p>
+            <p><strong>3. Цели обработки.</strong> Ваши данные используются исключительно для связи с вами с целью обсуждения и выполнения заказа на создание цифрового приглашения.</p>
+            <p><strong>4. Хранение и безопасность.</strong> Я принимаю необходимые организационные и технические меры для защиты вашей личной информации от неправомерного доступа, изменения, раскрытия или уничтожения.</p>
+            <p><strong>5. Ваши права.</strong> Вы имеете право на отзыв согласия, доступ к вашим данным, их уточнение, блокирование или удаление. Для реализации прав свяжитесь со мной через Instagram @mono_invitations.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const UNIFIED_PRICE_TEXT = '90 BYN / 2500 ₽';
+    const UNIFIED_PRICE_SHORT = '90 BYN';
+
+    const templates = [
+        {
+            name: "Взлёт",
+            desc: "Минималистичный дизайн, вдохновлённый полётом: чистые линии, лёгкость и ощущение высоты.",
+            demoUrl: "https://wedding-love.github.io/7-plane/",
+            imageUrl: "2026-12-26 15.32.32.jpg",
+            category: "minimal",
+            type: "wedding"
+        },
+        {
+            name: "Домафин",
+            desc: "Уютный и тёплый дизайн с домашней атмосферой и мягкими оттенками.",
+            demoUrl: "https://wedding-love.github.io/3/",
+            imageUrl: "2026-12-22 19.53.52.jpg",
+            category: "romantic",
+            type: "wedding"
+        },
+        {
+            name: "Золушка",
+            desc: "Сказочный дизайн в духе Золушки: хрустальная туфелька, замок и атмосфера сказки.",
+            demoUrl: "https://wedding-love.github.io/zolushka/",
+            imageUrl: "2026-12-22 19.53.57.jpg",
+            category: "romantic",
+            type: "wedding"
+        },
+        {
+            name: "Вечерняя сказка",
+            desc: "Загадочный и элегантный дизайн для гендер-пати.",
+            demoUrl: "https://wedding-love.github.io/gender-party2/",
+            imageUrl: "главная.png",
+            category: "gender",
+            type: "gender"
+        },
+        {
+            name: "Принц или Принцесса",
+            desc: "Яркий, игривый дизайн для гендер-пати с главной интригой вечера.",
+            demoUrl: "https://gender-party.github.io/-1/",
+            imageUrl: "photo_2026-07-16_17-12-43.jpg",
+            category: "gender",
+            type: "gender"
+        },
+        { name: "Классика", desc: "Вневременная элегантность, строгие линии и благородство.", demoUrl: "https://wedding-love.github.io/classic/", imageUrl: "классика.jpg", category: "classic", type: "wedding" },
+        { name: "Письмо", desc: "Камерный формат, личное послание гостям в стиле эпистолы.", demoUrl: "https://wedding-love.github.io/letter/", imageUrl: "letter.jpg", category: "classic", type: "wedding" },
+        { name: "Газета", desc: "Типографика в стиле редакционных изданий с винтажным шармом.", demoUrl: "https://wedding-love.github.io/newspaper/", imageUrl: "газета.jpg", category: "classic", type: "wedding" },
+        { name: "Elegant", desc: "Изысканная роскошь и тонкие детали для особенного дня.", demoUrl: "https://wedding-love.github.io/Elegant/", imageUrl: "Elegant.jpg", category: "classic", type: "wedding" },
+        { name: "Дети выросли — мы женимся", desc: "Трогательная история в кадрах: от детства до любви всей жизни.", demoUrl: "https://wedding-love.github.io/deti/", imageUrl: "IMG_8763.PNG", category: "romantic", type: "wedding" },
+        { name: "Геометрия", desc: "Строгая графика, оранжевый акцент и современные формы.", demoUrl: "https://wedding-love.github.io/orange-geometry/", imageUrl: "IMG_8764.PNG", category: "modern", type: "wedding" },
+        { name: "Black & White", desc: "Строгая монохромная эстетика, контраст и чистота линий.", demoUrl: "https://wedding-love.github.io/black-white/", imageUrl: "white.jpg", category: "modern", type: "wedding" },
+        { name: "Минимализм 2", desc: "Лаконичный стиль, фото на весь экран и максимум воздуха.", demoUrl: "https://wedding-love.github.io/-2/", imageUrl: "2пара.png", category: "modern", type: "wedding" },
+        { name: "Cinema", desc: "Кинематографичный стиль с широкими кадрами и атмосферой.", demoUrl: "https://wedding-love.github.io/Cinema/", imageUrl: "cinema.jpg", category: "modern", type: "wedding" },
+        { name: "Стиль", desc: "Графичный монохром с акцентами и современной типографикой.", demoUrl: "https://wedding-love.github.io/--/", imageUrl: "стиль.jpg", category: "modern", type: "wedding" },
+        { name: "Black", desc: "Тёмная элегантность для смелых и стильных пар.", demoUrl: "https://wedding-love.github.io/black/", imageUrl: "black.jpg", category: "modern", type: "wedding" },
+        { name: "Мы женимся", desc: "Нежные воспоминания и трогательный стиль в каждой детали.", demoUrl: "https://wedding-love.github.io/detstvo/", imageUrl: "detstvo.jpg", category: "romantic", type: "wedding" },
+        { name: "Уют", desc: "Тёплая пастельная гамма и мягкие формы для душевной свадьбы.", demoUrl: "https://wedding-love.github.io/yut/", imageUrl: "уют.jpg", category: "romantic", type: "wedding" },
+        { name: "Бархат", desc: "Глубокие тона, фактуры и драматичная атмосфера.", demoUrl: "https://wedding-love.github.io/barhat/", imageUrl: "бархат.jpg", category: "romantic", type: "wedding" },
+        { name: "Нежность", desc: "Воздушные шрифты и нюдовые оттенки для романтичной истории.", demoUrl: "https://wedding-love.github.io/-/", imageUrl: "нежность.jpg", category: "romantic", type: "wedding" },
+        { name: "Пыльная роза", desc: "Романтика, припылённые лепестки и изысканная палитра.", demoUrl: "https://wedding-love.github.io/rose/", imageUrl: "пыльная_роза.jpg", category: "romantic", type: "wedding" },
+        { name: "Минимализм", desc: "Чистое пространство и ничего лишнего. Только главное.", demoUrl: "https://wedding-love.github.io/minimalism/", imageUrl: "минимализм.jpg", category: "minimal", type: "wedding" },
+        { name: "Red", desc: "Яркий акцент на красном цвете на минималистичной основе.", demoUrl: "https://wedding-love.github.io/red/", imageUrl: "Red.jpg", category: "minimal", type: "wedding" },
+        { name: "Самолёт", desc: "Тревел-эстетика для любителей приключений и свободы.", demoUrl: "https://wedding-love.github.io/airplane/", imageUrl: "самолет.jpg", category: "minimal", type: "wedding" },
+        { name: "Морская лагуна", desc: "Свежесть океана, бирюза и песок в минималистичном дизайне.", demoUrl: "https://wedding-love.github.io/blue/", imageUrl: "blue.jpg", category: "minimal", type: "wedding" },
+        {
+            name: "Карты таро",
+            desc: "Мистический дизайн в стиле карт таро: символичные иллюстрации и атмосфера тайны.",
+            demoUrl: "https://nastyakashko1509.github.io/WeddingInvitations/",
+            imageUrl: "2026-12-08 15.55.23.jpg",
+            category: "classic",
+            type: "wedding"
+        },
+        {
+            name: "Голливуд",
+            desc: "Гламурный дизайн в духе старого Голливуда: золотой блеск и кинематографичная типографика.",
+            demoUrl: "https://wedding-love.github.io/1/",
+            imageUrl: "2026-12-08 15.55.29.jpg",
+            category: "modern",
+            type: "wedding"
+        },
+        {
+            name: "Лебеди",
+            desc: "Романтичный и грациозный дизайн с лебедями — символом верности и чистоты.",
+            demoUrl: "https://wedding-love.github.io/2/",
+            imageUrl: "2026-12-08 15.55.34.jpg",
+            category: "romantic",
+            type: "wedding"
+        },
+        {
+            name: "Диагноз: любовь",
+            desc: "Приглашение-история болезни: кардиограмма, карточка пациента и штамп о совместимости.",
+            demoUrl: "https://wedding-love.github.io/crossword/",
+            imageUrl: "2026-12-03 22.19.12.jpg",
+            category: "modern",
+            type: "wedding"
+        },
+        {
+            name: "Тёмный шёлк",
+            desc: "Глубокий тёмный фон, атласные блики и атмосфера таинственной роскоши.",
+            demoUrl: "https://wedding-love.github.io/deti90/",
+            imageUrl: "2026-11-30 18.59.56.jpg",
+            category: "modern",
+            type: "wedding"
+        },
+        {
+            name: "Sims",
+            desc: "Игривый и современный дизайн в стиле The Sims. Яркие цвета и весёлая атмосфера.",
+            demoUrl: "https://wedding-love.github.io/sims4/",
+            imageUrl: "2026-11-26 19.20.50.jpg",
+            category: "modern",
+            type: "wedding"
+        },
+        {
+            name: "Бордо",
+            desc: "Глубокий винный оттенок и благородная атмосфера для смелых решений.",
+            demoUrl: "https://wedding-love.github.io/dark-bordo/",
+            imageUrl: "2026-11-24 14.07.23.jpg",
+            category: "modern",
+            type: "wedding"
+        },
+        {
+            name: "Новая глава",
+            desc: "Свежий и современный дизайн для начала вашей общей истории.",
+            demoUrl: "https://wedding-love.github.io/template-1/",
+            imageUrl: "2026-11-24 14.09.35.jpg",
+            category: "romantic",
+            type: "wedding"
+        },
+        {
+            name: "Пазл",
+            desc: "Осенний дизайн-пазл: тёплые оттенки, уют и атмосфера.",
+            demoUrl: "https://wedding-love.github.io/autumn1/",
+            imageUrl: "2026-10-04 12.53.26.jpg",
+            category: "romantic",
+            type: "wedding"
+        },
+        { name: "Звонок", desc: "Динамичный стиль, яркие эмоции и лаконичные формы.", demoUrl: "https://wedding-love.github.io/call/", imageUrl: "call.jpg", category: "minimal", type: "wedding" },
+        { name: "Любовь в воздухе", desc: "Романтичный и воздушный дизайн для вашей свадьбы.", demoUrl: "https://wedding-love.github.io/love-in-the-air/", imageUrl: "lovein.jpg", category: "romantic", type: "wedding" },
+        {
+            name: "Сердце",
+            desc: "Коричневый лес, эстетика и взлёт — тёплый природный дизайн с глубокими древесными оттенками и мягким светом.",
+            demoUrl: "https://wedding-love.github.io/8/#invitation",
+            imageUrl: "Изображение 11.jpeg",
+            category: "romantic",
+            type: "wedding"
+        }
+    ];
+
+    /* ===== Прогресс скролла ===== */
+    const scrollProgress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        scrollProgress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }, { passive: true });
+
+    /* ===== Scroll reveal ===== */
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ===== Мобильное меню ===== */
+    const mobileBtn = document.getElementById('mobileBtn');
+    const navLinks = document.getElementById('navLinks');
+    mobileBtn.addEventListener('click', () => {
+        mobileBtn.classList.toggle('open');
+        navLinks.classList.toggle('open');
+        document.body.classList.toggle('menu-open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+            mobileBtn.classList.remove('open');
+            navLinks.classList.remove('open');
+            document.body.classList.remove('menu-open');
+        });
+    });
+
+    /* ===== Каталог ===== */
+    function getPerPage() {
+        const w = window.innerWidth;
+        if (w <= 520) return 4;
+        if (w <= 1080) return 6;
+        return 8;
+    }
+
+    let ITEMS_PER_PAGE = getPerPage();
+    let currentFilter = 'wedding';
+    let currentPage = 1;
+    let filteredTemplates = [];
+
+    const grid = document.getElementById('catalogGrid');
+    const paginationDiv = document.getElementById('pagination');
+    const select = document.getElementById('templateSelect');
+    const demoModal = document.getElementById('demoModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalFrame = document.getElementById('modalFrame');
+    const modalOrderBtn = document.getElementById('modalOrderBtn');
+    const catalogSection = document.getElementById('catalog');
+    let currentTemplateName = '';
+
+    function populateSelect() {
+        select.innerHTML = '<option value="">Выберите шаблон</option>';
+        templates.forEach(t => {
+            const opt = document.createElement('option');
+            opt.value = t.name;
+            opt.textContent = `${t.name} (${UNIFIED_PRICE_SHORT})`;
+            select.appendChild(opt);
+        });
+    }
+    populateSelect();
+
+    function openDemoModal(template) {
+        currentTemplateName = template.name;
+        modalTitle.innerHTML = `${template.name} <span>· ${UNIFIED_PRICE_TEXT}</span>`;
+        modalFrame.src = template.demoUrl;
+        demoModal.classList.add('active');
+        document.body.classList.add('modal-open');
+    }
+
+    function closeDemoModal() {
+        demoModal.classList.remove('active');
+        modalFrame.src = '';
+        document.body.classList.remove('modal-open');
+    }
+    window.closeDemoModal = closeDemoModal;
+
+    modalOrderBtn.addEventListener('click', () => {
+        selectTemplateToOrder(currentTemplateName);
+        closeDemoModal();
+    });
+
+    function selectTemplateToOrder(name) {
+        select.value = name;
+        customDesignCheck.checked = false;
+        templateSelectWrapper.style.display = 'block';
+        updateSubmitButton();
+        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#filterBar .filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            currentPage = 1;
+            applyFilters();
+            scrollToCatalog();
+        });
+    });
+
+    function scrollToCatalog() {
+        const top = catalogSection.getBoundingClientRect().top + window.pageYOffset - 96;
+        window.scrollTo({ top, behavior: 'smooth' });
+    }
+
+    function applyFilters() {
+        let list = templates.slice();
+        if (currentFilter === 'wedding') list = list.filter(t => t.type === 'wedding');
+        if (currentFilter === 'gender') list = list.filter(t => t.type === 'gender');
+        filteredTemplates = list;
+        renderPage(currentPage);
+    }
+
+    function renderPage(page) {
+        const totalPages = Math.ceil(filteredTemplates.length / ITEMS_PER_PAGE) || 1;
+        if (page > totalPages) currentPage = totalPages;
+        if (page < 1) currentPage = 1;
+
+        const start = (currentPage - 1) * ITEMS_PER_PAGE;
+        const items = filteredTemplates.slice(start, start + ITEMS_PER_PAGE);
+        grid.innerHTML = '';
+
+        if (!items.length) {
+            grid.innerHTML = '<div class="no-results">В этой категории пока нет шаблонов</div>';
+            paginationDiv.innerHTML = '';
+            return;
+        }
+
+        items.forEach((item, idx) => {
+            const safeName = item.name.replace(/"/g, '&quot;');
+            const card = document.createElement('article');
+            card.className = 'card reveal';
+            card.style.transitionDelay = (idx % 4) * 60 + 'ms';
+            card.innerHTML = `
+                <div class="card-media">
+                    <span class="phone-shadow"></span>
+                    <div class="phone-wrap">
+                        <div class="phone">
+                            <img src="${item.imageUrl}" alt="${safeName}" loading="lazy"
+                                onerror="this.style.display='none';var f=document.createElement('div');f.className='phone-fallback';f.textContent=this.alt;this.parentElement.appendChild(f);">
+                        </div>
+                    </div>
+                </div>
+                <h3 class="card-title">${item.name}</h3>
+                <div class="card-price">${UNIFIED_PRICE_SHORT} <span>/ 2500 ₽</span></div>
+                <div class="card-actions">
+                    <button class="btn-view demo-trigger" data-name="${safeName}">Посмотреть</button>
+                    <button class="btn-order order-trigger" data-template="${safeName}">Заказать</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('.demo-trigger').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const name = btn.getAttribute('data-name');
+                const t = templates.find(x => x.name === name);
+                if (t) openDemoModal(t);
+            });
+        });
+
+        grid.querySelectorAll('.order-trigger').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const name = btn.getAttribute('data-template');
+                selectTemplateToOrder(name);
+            });
+        });
+
+        grid.querySelectorAll('.card.reveal').forEach(el => revealObserver.observe(el));
+
+        renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+        paginationDiv.innerHTML = '';
+        if (totalPages <= 1) return;
+
+        if (currentPage > 1) {
+            const prev = document.createElement('button');
+            prev.className = 'page-btn';
+            prev.textContent = '←';
+            prev.setAttribute('aria-label', 'Предыдущая страница');
+            prev.addEventListener('click', () => {
+                currentPage--;
+                renderPage(currentPage);
+                scrollToCatalog();
+            });
+            paginationDiv.appendChild(prev);
+        }
+
+        for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement('button');
+            btn.className = 'page-btn' + (i === currentPage ? ' active' : '');
+            btn.textContent = i;
+            btn.addEventListener('click', () => {
+                if (i === currentPage) return;
+                currentPage = i;
+                renderPage(i);
+                scrollToCatalog();
+            });
+            paginationDiv.appendChild(btn);
+        }
+
+        if (currentPage < totalPages) {
+            const next = document.createElement('button');
+            next.className = 'page-btn';
+            next.textContent = '→';
+            next.setAttribute('aria-label', 'Следующая страница');
+            next.addEventListener('click', () => {
+                currentPage++;
+                renderPage(currentPage);
+                scrollToCatalog();
+            });
+            paginationDiv.appendChild(next);
+        }
+    }
+
+    applyFilters();
+
+    /* ===== Форма ===== */
+    const form = document.getElementById('monoForm');
+    const consentCheck = document.getElementById('consentCheck');
+    const customDesignCheck = document.getElementById('customDesignCheck');
+    const templateSelectWrapper = document.getElementById('templateSelectWrapper');
+    const templateSelect = document.getElementById('templateSelect');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function updateSubmitButton() {
+        const consent = consentCheck.checked;
+        const custom = customDesignCheck.checked;
+        submitBtn.disabled = custom ? !consent : !(consent && templateSelect.value !== '');
+    }
+
+    customDesignCheck.addEventListener('change', () => {
+        if (customDesignCheck.checked) {
+            templateSelectWrapper.style.display = 'none';
+            templateSelect.removeAttribute('required');
+            templateSelect.value = '';
+        } else {
+            templateSelectWrapper.style.display = 'block';
+            templateSelect.setAttribute('required', 'required');
+        }
+        updateSubmitButton();
+    });
+    consentCheck.addEventListener('change', updateSubmitButton);
+    templateSelect.addEventListener('change', updateSubmitButton);
+
+    let toastEl = null, toastTimer = null;
+    function showToast(text, type = 'success') {
+        if (!toastEl) {
+            toastEl = document.createElement('div');
+            toastEl.className = 'toast';
+            document.body.appendChild(toastEl);
+        }
+        toastEl.textContent = text;
+        toastEl.className = 'toast' + (type === 'error' ? ' error' : '');
+        requestAnimationFrame(() => toastEl.classList.add('show'));
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 4000);
+    }
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!consentCheck.checked) {
+            showToast('Подтвердите согласие на обработку данных', 'error');
+            return;
+        }
+        if (!customDesignCheck.checked && !templateSelect.value) {
+            showToast('Выберите шаблон или отметьте индивидуальный дизайн', 'error');
+            return;
+        }
+
+        const original = submitBtn.textContent;
+        submitBtn.textContent = 'Отправка...';
+        submitBtn.disabled = true;
+
+        const fd = new FormData(form);
+        fd.append('design_type', customDesignCheck.checked ? 'Индивидуальный дизайн' : 'Готовый шаблон');
+
+        fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: fd,
+            headers: { 'Accept': 'application/json' }
+        })
+        .then(r => {
+            if (r.ok) {
+                showToast('Заявка отправлена! Я свяжусь с вами в ближайшее время.');
+                form.reset();
+                consentCheck.checked = false;
+                customDesignCheck.checked = false;
+                templateSelectWrapper.style.display = 'block';
+                templateSelect.setAttribute('required', 'required');
+                submitBtn.textContent = original;
+                updateSubmitButton();
+            } else {
+                showToast('Ошибка при отправке. Попробуйте ещё раз.', 'error');
+                submitBtn.textContent = original;
+                updateSubmitButton();
+            }
+        })
+        .catch(() => {
+            showToast('Проблема с соединением. Проверьте интернет.', 'error');
+            submitBtn.textContent = original;
+            updateSubmitButton();
+        });
+    });
+
+    /* ===== Приватность ===== */
+    function openPrivacyModal() {
+        document.getElementById('privacyModal').classList.add('active');
+        document.body.classList.add('modal-open');
+    }
+    function closePrivacyModal() {
+        document.getElementById('privacyModal').classList.remove('active');
+        document.body.classList.remove('modal-open');
+    }
+    window.openPrivacyModal = openPrivacyModal;
+    window.closePrivacyModal = closePrivacyModal;
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (demoModal.classList.contains('active')) closeDemoModal();
+            if (document.getElementById('privacyModal').classList.contains('active')) closePrivacyModal();
+        }
+    });
+
+    /* ===== Реакция на resize ===== */
+    window.addEventListener('resize', () => {
+        const newPer = getPerPage();
+        if (newPer !== ITEMS_PER_PAGE) {
+            ITEMS_PER_PAGE = newPer;
+            currentPage = 1;
+            applyFilters();
+        }
+    });
+</script>
+</body>
+</html>
