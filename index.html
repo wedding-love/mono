@@ -22,7 +22,7 @@
             --ink-2: #555957;
             --ink-3: #7E8380;
 
-            /* Небесно-голубая палитра вместо розовой */
+            /* Небесно-голубая палитра */
             --sky: #58AEEB;
             --sky-hover: #3C94D6;
             --sky-deep: #2B77B8;
@@ -116,7 +116,7 @@
             transition: width 0.08s linear;
         }
 
-        /* ===== КУРСОРНОЕ СВЕЧЕНИЕ (desktop) ===== */
+        /* ===== Курсорное свечение (desktop) ===== */
         .cursor-glow {
             position: fixed;
             width: 380px;
@@ -265,7 +265,7 @@
         .mobile-btn.open span:nth-child(2) { opacity: 0; }
         .mobile-btn.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-        /* ===== HERO (без «привет! я алина») ===== */
+        /* ===== HERO ===== */
         .hero {
             padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 4vw, 36px);
             position: relative;
@@ -745,7 +745,7 @@
             background: var(--sky-hover);
         }
 
-        /* Ripple эффект на кнопках */
+        /* Ripple */
         .ripple {
             position: absolute;
             border-radius: 50%;
@@ -759,7 +759,7 @@
             to { transform: scale(4); opacity: 0; }
         }
 
-        /* ===== ПАГИНАЦИЯ (1 2 3 ... 3 4 5 ... 4 5 6) ===== */
+        /* ===== ПАГИНАЦИЯ ===== */
         .pagination {
             display: flex;
             justify-content: center;
@@ -1605,7 +1605,7 @@
             }
         }
 
-        /* ===== ТЕЛЕФОНЫ: МИНИМУМ 3 ШАБЛОНА В РЯДУ ===== */
+        /* ===== ТЕЛЕФОНЫ: СЕТКА 2 × 2 И АККУРАТНЫЕ КНОПКИ ===== */
         @media (max-width: 600px) {
             .hero-cta-row {
                 flex-direction: column;
@@ -1670,101 +1670,109 @@
                 font-size: 13px;
             }
 
-            /* Каталог: 3 карточки в ряд на телефоне */
+            /* ===== Сетка 2 колонки (2×2 на страницу) ===== */
             .catalog-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 8px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
             }
 
             .card {
-                padding: 6px 5px 8px;
-                border-radius: 14px;
+                padding: 10px 10px 12px;
+                border-radius: 18px;
             }
 
             .card-media {
-                border-radius: 10px;
-                margin-bottom: 6px;
+                border-radius: 14px;
+                margin-bottom: 10px;
             }
 
             .phone {
-                border-width: 2px;
-                border-radius: 8px;
-                box-shadow: 0 6px 12px rgba(38, 40, 39, 0.2);
+                border-width: 3px;
+                border-radius: 12px;
+                box-shadow: 0 10px 18px rgba(38, 40, 39, 0.22);
             }
 
             .phone::before {
-                top: 2px;
-                height: 2px;
-                width: 28%;
+                top: 4px;
+                height: 3px;
+                width: 32%;
             }
 
             .phone-shadow {
-                height: 6px;
-                bottom: 8%;
+                height: 10px;
+                bottom: 9%;
             }
 
             .card-badge {
-                top: 4px;
-                left: 4px;
-                font-size: 7px;
-                padding: 2px 5px;
-                letter-spacing: 0.02em;
+                top: 6px;
+                left: 6px;
+                font-size: 8.5px;
+                padding: 3px 6px;
+                letter-spacing: 0.03em;
             }
 
             .card-title {
-                font-size: 11.5px;
-                line-height: 1.15;
-                margin-bottom: 2px;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
+                font-size: 15px;
+                line-height: 1.2;
+                margin-bottom: 3px;
+                white-space: normal;
             }
 
             .card-desc {
-                display: none;
+                font-size: 11.5px;
+                line-height: 1.38;
+                min-height: 32px;
+                margin-bottom: 8px;
+                -webkit-line-clamp: 2;
             }
 
             .card-price {
-                font-size: 10.5px;
-                margin-bottom: 6px;
-                gap: 3px;
+                font-size: 13px;
+                margin-bottom: 10px;
+                gap: 4px;
                 line-height: 1.2;
             }
 
             .card-price .old {
-                font-size: 9px;
+                font-size: 11px;
             }
 
+            /* Кнопки — аккуратно друг под другом, во всю ширину */
             .card-actions {
                 flex-direction: column;
-                gap: 4px;
+                gap: 7px;
             }
 
             .btn-view,
             .btn-order {
                 width: 100%;
-                height: 26px;
-                padding: 0 4px;
-                font-size: 9.5px;
-                border-radius: 7px;
+                height: 40px;
+                padding: 0 12px;
+                font-size: 13px;
+                border-radius: 11px;
+                flex: none;
+            }
+
+            .btn-view {
+                background: #fff;
             }
 
             /* Пагинация компактная */
             .pagination {
-                gap: 4px;
+                gap: 5px;
                 margin-top: 22px;
             }
 
             .page-btn {
-                min-width: 32px;
-                height: 32px;
-                padding: 0 6px;
-                font-size: 12px;
-                border-radius: 9px;
+                min-width: 34px;
+                height: 34px;
+                padding: 0 7px;
+                font-size: 12.5px;
+                border-radius: 10px;
             }
 
             .page-btn.dots {
-                min-width: 16px;
+                min-width: 18px;
                 padding: 0;
             }
 
@@ -1910,32 +1918,33 @@
                 height: 38px;
             }
 
-            /* Совсем компактная 3-колоночная сетка */
+            /* Ещё чуть компактнее 2-колоночная сетка */
             .catalog-grid {
-                gap: 6px;
+                gap: 10px;
             }
 
             .card {
-                padding: 5px 4px 7px;
-                border-radius: 12px;
+                padding: 9px 9px 11px;
+                border-radius: 16px;
             }
 
             .card-title {
-                font-size: 10.5px;
+                font-size: 14px;
+            }
+
+            .card-desc {
+                font-size: 11px;
+                min-height: 30px;
             }
 
             .card-price {
-                font-size: 9.5px;
-            }
-
-            .card-price .old {
-                display: none;
+                font-size: 12px;
             }
 
             .btn-view,
             .btn-order {
-                height: 24px;
-                font-size: 9px;
+                height: 38px;
+                font-size: 12.5px;
             }
         }
 
@@ -1967,17 +1976,17 @@
             }
 
             .catalog-grid {
-                gap: 5px;
+                gap: 8px;
             }
 
             .card-title {
-                font-size: 10px;
+                font-size: 13px;
             }
 
             .btn-view,
             .btn-order {
-                height: 22px;
-                font-size: 8.5px;
+                height: 36px;
+                font-size: 12px;
             }
         }
 
@@ -2070,7 +2079,7 @@
         </div>
     </div>
 
-    <!-- КАТАЛОГ (без пилюль «Свадьба / Гендер-пати» сверху) -->
+    <!-- КАТАЛОГ -->
     <section id="catalog">
         <div class="container">
             <div class="section-label" data-anim>(01) каталог</div>
@@ -2534,9 +2543,9 @@
     /* ===== Каталог ===== */
     function getPerPage() {
         const w = window.innerWidth;
-        if (w <= 600) return 6;
-        if (w <= 1080) return 6;
-        return 8;
+        if (w <= 600) return 4;   /* 2 × 2 на телефоне */
+        if (w <= 1080) return 6;  /* 3 × 2 на планшете */
+        return 8;                 /* 4 × 2 на десктопе */
     }
 
     let ITEMS_PER_PAGE = getPerPage();
@@ -2637,7 +2646,7 @@
             const card = document.createElement('article');
             card.className = 'card';
             card.setAttribute('data-anim', 'scale');
-            card.style.setProperty('--anim-delay', (idx % 3) * 70 + 'ms');
+            card.style.setProperty('--anim-delay', (idx % 4) * 70 + 'ms');
             card.innerHTML = `
                 <div class="card-media">
                     ${item.name === 'Сердце' ? '<span class="card-badge">Хит · Акция</span>' : ''}
@@ -2683,7 +2692,7 @@
         renderPagination(totalPages);
     }
 
-    /* ===== Пагинация по логике: 1 2 3 ... 3 4 5 ... 4 5 6 ===== */
+    /* ===== Пагинация: 1 2 3 … 3 4 5 … 4 5 6 ===== */
     function buildPagination(current, total) {
         if (total <= 5) {
             return Array.from({ length: total }, (_, i) => i + 1);
