@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>mono_invitations — Цифровые приглашения</title>
-    <meta name="description" content="Эстетичные цифровые приглашения на свадьбу и гендер-пати. Акция до 31.12.2026 — 50 BYN / 1500 ₽. Индивидуальный дизайн — от 150 BYN.">
+    <meta name="description" content="Эстетичные цифровые приглашения на свадьбу и гендер-пати. Готовый шаблон — 100 BYN / 2800 ₽. Индивидуальный дизайн — от 150 BYN.">
     <meta name="theme-color" content="#E8EAE8">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23262827'/><text x='50' y='68' text-anchor='middle' font-size='52' fill='%23E8EAE8' font-family='sans-serif' font-weight='700'>m</text></svg>">
 
@@ -361,98 +361,6 @@
             background: var(--sky-hover);
             transform: translateY(-3px);
             box-shadow: 0 14px 30px rgba(88, 174, 235, 0.38);
-        }
-
-        /* ===== РЕКЛАМНЫЙ БАННЕР АКЦИИ ===== */
-        .promo-banner {
-            margin: 6px 0 clamp(22px, 4vw, 32px);
-            border-radius: var(--radius-lg);
-            background: var(--ink);
-            color: #fff;
-            padding: clamp(16px, 2.4vw, 22px) clamp(18px, 2.6vw, 28px);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .promo-banner::after {
-            content: '';
-            position: absolute;
-            right: -40px;
-            top: -40px;
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            background: var(--sky);
-            opacity: 0.4;
-            filter: blur(32px);
-            pointer-events: none;
-            animation: pulseGlow 5s ease-in-out infinite;
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { transform: scale(1); opacity: 0.38; }
-            50% { transform: scale(1.22); opacity: 0.55; }
-        }
-
-        .promo-banner > div {
-            position: relative;
-            z-index: 1;
-            min-width: 0;
-        }
-
-        .promo-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--sky);
-            color: #fff;
-            font-size: clamp(10.5px, 1.2vw, 12px);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            padding: 6px 12px;
-            border-radius: 999px;
-            margin-bottom: 8px;
-        }
-
-        .promo-title {
-            font-family: var(--font-display);
-            font-size: clamp(1.05rem, 2.2vw, 1.55rem);
-            font-weight: 700;
-            line-height: 1.25;
-        }
-
-        .promo-title strong {
-            color: var(--sky-light);
-            white-space: nowrap;
-        }
-
-        .promo-prices {
-            display: flex;
-            align-items: baseline;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .promo-new {
-            font-family: var(--font-display);
-            font-size: clamp(1.5rem, 3vw, 2.35rem);
-            font-weight: 800;
-            color: #fff;
-            line-height: 1;
-            white-space: nowrap;
-        }
-
-        .promo-old {
-            font-size: clamp(13px, 1.4vw, 15px);
-            color: rgba(255, 255, 255, 0.55);
-            text-decoration: line-through;
-            white-space: nowrap;
         }
 
         /* ===== СЕКЦИИ ===== */
@@ -1618,35 +1526,6 @@
                 min-height: 50px;
             }
 
-            .promo-banner {
-                padding: 15px 16px;
-                gap: 12px;
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .promo-title {
-                font-size: 1rem;
-            }
-
-            .promo-title strong {
-                white-space: normal;
-            }
-
-            .promo-prices {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 3px;
-            }
-
-            .promo-new {
-                font-size: 1.5rem;
-            }
-
-            .promo-old {
-                font-size: 12.5px;
-            }
-
             /* Фильтры — горизонтальная прокрутка */
             .filters-grid {
                 flex-wrap: nowrap;
@@ -2065,27 +1944,13 @@
         </div>
     </section>
 
-    <!-- РЕКЛАМНЫЙ БАННЕР АКЦИИ -->
-    <div class="container">
-        <div class="promo-banner" data-anim="scale">
-            <div>
-                <div class="promo-badge">Акция до 31.12.2026</div>
-                <div class="promo-title">Стоимость готовых приглашений — <strong>50 BYN / 1500 ₽</strong></div>
-            </div>
-            <div class="promo-prices">
-                <div class="promo-new">50 BYN / 1500 ₽</div>
-                <div class="promo-old">90 BYN / 2500 ₽</div>
-            </div>
-        </div>
-    </div>
-
     <!-- КАТАЛОГ -->
     <section id="catalog">
         <div class="container">
             <div class="section-label" data-anim>(01) каталог</div>
             <div class="section-head">
                 <h2 class="section-title" data-anim>галерея шаблонов<span class="accent">.</span></h2>
-                <p class="section-note" data-anim style="--anim-delay: 100ms;">До 31.12.2026 любой готовый шаблон стоит 50 BYN / 1500 ₽. Цвета, имена, даты и фото настраиваются под вас.</p>
+                <p class="section-note" data-anim style="--anim-delay: 100ms;">Любой готовый шаблон стоит 100 BYN / 2800 ₽. Цвета, имена, даты и фото настраиваются под вас.</p>
             </div>
 
             <div class="filters-grid" id="filterBar" data-anim>
@@ -2129,9 +1994,9 @@
 
             <div class="pricing-grid">
                 <div class="pricing-card" data-anim="scale">
-                    <span class="pricing-tag">Акция до 31.12.2026</span>
+                    <span class="pricing-tag">Стандарт</span>
                     <h3 class="pricing-name">Готовый шаблон</h3>
-                    <div class="pricing-amount">50 BYN <small>/ 1500 ₽</small><span class="old">90 BYN</span></div>
+                    <div class="pricing-amount">100 BYN <small>/ 2800 ₽</small></div>
                     <ul class="pricing-list">
                         <li>Выбранный шаблон из каталога</li>
                         <li>Срок разработки 1–3 дня</li>
@@ -2267,7 +2132,7 @@
 
             <div class="order-grid">
                 <div class="order-left" data-anim>
-                    <p>Оставьте заявку в форме или напишите напрямую в Instagram. Я уточню детали, помогу выбрать шаблон и пришлю план работы. До 31.12.2026 действует цена 50 BYN / 1500 ₽.</p>
+                    <p>Оставьте заявку в форме или напишите напрямую в Instagram. Я уточню детали, помогу выбрать шаблон и пришлю план работы. Стоимость готового шаблона — 100 BYN / 2800 ₽.</p>
                     <div class="order-contact-list">
                         <span>Instagram: @mono_invitations</span>
                         <span>Формат работы: 100% онлайн</span>
@@ -2331,7 +2196,7 @@
     <div class="modal-backdrop" onclick="closeDemoModal()"></div>
     <div class="modal-content">
         <div class="modal-header">
-            <span class="modal-title" id="modalTitle">Сердце <span>· 50 BYN / 1500 ₽</span></span>
+            <span class="modal-title" id="modalTitle">Сердце <span>· 100 BYN / 2800 ₽</span></span>
             <button class="modal-close" onclick="closeDemoModal()" aria-label="Закрыть">×</button>
         </div>
         <div class="modal-frame-wrap">
@@ -2364,9 +2229,8 @@
 </div>
 
 <script>
-    const UNIFIED_PRICE_TEXT = '50 BYN / 1500 ₽';
-    const UNIFIED_PRICE_SHORT = '50 BYN';
-    const OLD_PRICE_SHORT = '90 BYN';
+    const UNIFIED_PRICE_TEXT = '100 BYN / 2800 ₽';
+    const UNIFIED_PRICE_SHORT = '100 BYN';
 
     const templates = [
         {
@@ -2568,7 +2432,7 @@
         templates.forEach(t => {
             const opt = document.createElement('option');
             opt.value = t.name;
-            opt.textContent = `${t.name} (${UNIFIED_PRICE_SHORT} / 1500 ₽)`;
+            opt.textContent = `${t.name} (${UNIFIED_PRICE_TEXT})`;
             select.appendChild(opt);
         });
     }
@@ -2649,7 +2513,7 @@
             card.style.setProperty('--anim-delay', (idx % 4) * 70 + 'ms');
             card.innerHTML = `
                 <div class="card-media">
-                    ${item.name === 'Сердце' ? '<span class="card-badge">Хит · Акция</span>' : ''}
+                    ${item.name === 'Сердце' ? '<span class="card-badge">Хит</span>' : ''}
                     <span class="phone-shadow"></span>
                     <div class="phone-wrap">
                         <div class="phone">
@@ -2660,7 +2524,7 @@
                 </div>
                 <h3 class="card-title">${item.name}</h3>
                 <p class="card-desc">${item.desc}</p>
-                <div class="card-price">${UNIFIED_PRICE_SHORT} / 1500 ₽ <span class="old">${OLD_PRICE_SHORT}</span></div>
+                <div class="card-price">${UNIFIED_PRICE_TEXT}</div>
                 <div class="card-actions">
                     <button class="btn-view demo-trigger" data-name="${safeName}">Посмотреть</button>
                     <button class="btn-order order-trigger" data-template="${safeName}">Заказать</button>
@@ -2843,7 +2707,6 @@
 
         const fd = new FormData(form);
         fd.append('design_type', customDesignCheck.checked ? 'Индивидуальный дизайн' : 'Готовый шаблон');
-        fd.append('promo', 'Акция до 31.12.2026 — 50 BYN / 1500 RUB');
 
         fetch('https://api.web3forms.com/submit', {
             method: 'POST',
